@@ -1,0 +1,153 @@
+{
+  "$schema": "../schema/portfolio-content.schema.json",
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Alex Rivera",
+    "headline": "Desarrollador full-stack centrado en TypeScript y aplicaciones web cloud-native",
+    "summary": "Desarrollo aplicaciones web rápidas y accesibles de principio a fin, desde el esquema de la base de datos hasta el último detalle visual. Disfruto convirtiendo ideas de producto poco definidas en incrementos pequeños y bien probados, y me preocupo tanto por la experiencia del desarrollador como por la del usuario. Este es un perfil ficticio utilizado para demostrar el asistente del portfolio.",
+    "location": "Valencia, España (abierto a trabajo remoto)",
+    "availability": "Disponible para puestos remotos a jornada completa a partir de marzo de 2027."
+  },
+  "experience": [
+    {
+      "role": "Desarrollador Full-stack",
+      "company": "Nimbus Labs (fictional)",
+      "location": "Remoto",
+      "start": "2024-02",
+      "end": null,
+      "summary": "Ingeniero de producto en un equipo de 6 personas que desarrolla un SaaS de gestión de citas para clínicas.",
+      "highlights": [
+        "Lideré la migración del frontend de reservas desde una SPA heredada a Next.js, reduciendo el Largest Contentful Paint de 4,1 s a 1,6 s.",
+        "Diseñé el servicio de notificaciones (Node.js, PostgreSQL, una cola de tareas) que envía unos 40.000 recordatorios al día.",
+        "Introduje pruebas end-to-end con Playwright y elevé la cobertura de los flujos críticos al 85 %."
+      ],
+      "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "AWS", "Playwright"]
+    },
+    {
+      "role": "Desarrollador Frontend",
+      "company": "Orbital Commerce (fictional)",
+      "location": "Madrid, España",
+      "start": "2021-09",
+      "end": "2024-01",
+      "summary": "Desarrollador frontend en el equipo de pago de una plataforma de comercio electrónico de tamaño mediano.",
+      "highlights": [
+        "Rediseñé el proceso de pago como un flujo accesible y conforme con WCAG 2.1 AA.",
+        "Creé una biblioteca de componentes compartida en React y Storybook, utilizada por 4 equipos."
+      ],
+      "stack": ["React", "TypeScript", "Storybook", "Jest", "GraphQL"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Grado en Ingeniería Informática",
+      "institution": "Universidad Ficticia de Valencia",
+      "start": "2017",
+      "end": "2021",
+      "summary": "Proyecto final: una pizarra colaborativa en tiempo real con WebSockets y CRDT."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Developer – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2025-05"
+    },
+    {
+      "name": "Professional Scrum Master I",
+      "issuer": "Scrum.org",
+      "date": "2023-10"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TrailMate",
+      "description": "Aplicación web progresiva para planificar rutas de senderismo sin conexión, con perfiles de elevación y listas de viajes compartidas.",
+      "stack": ["SvelteKit", "TypeScript", "IndexedDB", "Leaflet", "Cloudflare Workers"],
+      "year": "2025",
+      "role": "Proyecto personal en solitario: diseño, desarrollo y despliegue.",
+      "highlights": [
+        "Funciona completamente sin conexión gracias a un service worker y a la caché de las teselas del mapa en IndexedDB.",
+        "Unos 1.200 usuarios activos mensuales tras su lanzamiento en un foro de senderismo."
+      ],
+      "links": [
+        {
+          "label": "Demo en vivo",
+          "url": "https://trailmate.example.com"
+        },
+        {
+          "label": "Código fuente",
+          "url": "https://github.example.com/alex-rivera/trailmate"
+        }
+      ]
+    },
+    {
+      "name": "Ledgerly",
+      "description": "Panel de finanzas personales de código abierto que importa archivos CSV de bancos y categoriza las transacciones mediante reglas sencillas.",
+      "stack": ["React", "Vite", "Node.js", "SQLite", "Chart.js"],
+      "year": "2023",
+      "role": "Creador y mantenedor.",
+      "highlights": [
+        "Motor de reglas con pruebas unitarias para más de 30 formatos CSV bancarios."
+      ],
+      "links": [
+        {
+          "label": "Código fuente",
+          "url": "https://github.example.com/alex-rivera/ledgerly"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Lenguajes",
+      "items": ["TypeScript", "JavaScript", "SQL", "Python"]
+    },
+    {
+      "category": "Frontend",
+      "items": ["React", "Next.js", "SvelteKit", "CSS", "Accessibility"]
+    },
+    {
+      "category": "Backend",
+      "items": ["Node.js", "PostgreSQL", "REST", "GraphQL"]
+    },
+    {
+      "category": "Cloud y herramientas",
+      "items": ["AWS", "Vercel", "Docker", "GitHub Actions"]
+    },
+    {
+      "category": "Pruebas",
+      "items": ["Vitest", "Jest", "Playwright"]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Español",
+      "level": "Nativo"
+    },
+    {
+      "language": "Inglés",
+      "level": "C1 (competencia profesional de trabajo)"
+    },
+    {
+      "language": "Coreano",
+      "level": "A2 (principiante)"
+    }
+  ],
+  "contact": {
+    "email": "alex.rivera@example.com",
+    "website": "https://alexrivera.example.com",
+    "linkedin": "https://www.linkedin.example.com/in/alex-rivera",
+    "github": "https://github.example.com/alex-rivera",
+    "other": []
+  },
+  "faqs": [
+    {
+      "question": "¿Estás abierto a reubicarte?",
+      "answer": "Prefiero el trabajo remoto, pero consideraría trasladarme dentro de la UE para el puesto adecuado."
+    },
+    {
+      "question": "¿En qué tipo de equipo te gusta trabajar?",
+      "answer": "En equipos pequeños centrados en el producto, donde los ingenieros hablan directamente con los usuarios y entregan con frecuencia."
+    }
+  ]
+}

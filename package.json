@@ -20,6 +20,8 @@
     "schema": "tsx scripts/generate-json-schema.ts",
     "prompt": "tsx scripts/print-prompt.ts",
     "ask": "tsx scripts/ask.ts",
+    "eval": "tsx scripts/eval.ts",
+    "translate": "tsx scripts/translate-content.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run schema -- --check && npm test"
   },
   "devDependencies": {
