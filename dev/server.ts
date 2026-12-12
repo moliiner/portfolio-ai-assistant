@@ -122,6 +122,10 @@ const server = createServer((req, res) => {
   });
 });
 
+// Rebuild dist/chatbot.js (and copy demo/ + examples/) whenever widget sources change.
+const { build } = await import('vite');
+await build({ mode: 'development', logLevel: 'warn', build: { watch: {} } });
+
 server.listen(PORT, () => {
   console.log(`\n  portfolio-ai-assistant dev server → http://localhost:${PORT}/demo/\n`);
 });

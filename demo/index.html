@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alex Rivera — Portfolio (demo)</title>
+    <meta name="description" content="Fictional portfolio used to demo portfolio-ai-assistant." />
+    <style>
+      /* A plain portfolio page… */
+      body {
+        margin: 0;
+        font-family: Georgia, serif;
+        background: #faf7f2;
+        color: #222;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 24px 120px;
+      }
+      h1 {
+        font-size: 2.4rem;
+        margin-bottom: 0;
+      }
+      .tag {
+        color: #555;
+        margin-top: 4px;
+      }
+      .note {
+        background: #fff;
+        border-left: 4px solid #2563eb;
+        padding: 12px 16px;
+        font-family: system-ui, sans-serif;
+        font-size: 0.95rem;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* …with deliberately hostile global CSS. None of it reaches the widget,
+         which renders inside a Shadow DOM. */
+      * {
+        letter-spacing: 0.02em !important;
+      }
+      button {
+        background: #c1121f;
+        color: #fff;
+        border: 3px dashed #000;
+        font-family: 'Courier New', monospace;
+        text-transform: uppercase;
+        padding: 6px 12px;
+      }
+      div,
+      section {
+        box-sizing: content-box;
+      }
+      p {
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Alex Rivera</h1>
+      <p class="tag">Full-stack developer · TypeScript · Cloud-native web apps</p>
+
+      <p class="note">
+        <strong>Demo page.</strong> Alex Rivera is a fictional person. Open the chat bubble in the
+        bottom-right corner and ask about Alex's experience, projects or skills — in English,
+        Spanish or Korean. This page ships intentionally hostile global CSS (red dashed buttons,
+        monospace uppercase text) to show that the widget's Shadow DOM keeps its styles isolated.
+      </p>
+
+      <h2>About</h2>
+      <p>
+        I build fast, accessible web applications end to end, from the database schema to the last
+        pixel. Currently a full-stack developer at Nimbus Labs (fictional).
+      </p>
+
+      <h2>Widget language</h2>
+      <p>
+        The widget picks its UI language from <code>data-lang</code>, then
+        <code>&lt;html lang&gt;</code>, then the browser. You can also switch it at runtime:
+      </p>
+      <div class="controls">
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" id="open">Open the assistant</button>
+      </div>
+    </main>
+
+    <!-- The one-line install: -->
+    <script src="/chatbot.js" data-site-id="demo" data-lang="auto" data-theme="auto" defer></script>
+
+    <script>
+      for (const button of document.querySelectorAll('[data-lang]')) {
+        button.addEventListener('click', () => {
+          document.documentElement.lang = button.dataset.lang;
+          window.PortfolioAssistant?.setLanguage(button.dataset.lang);
+          window.PortfolioAssistant?.open();
+        });
+      }
+      document.getElementById('open').addEventListener('click', () => {
+        window.PortfolioAssistant?.open();
+      });
+    </script>
+  </body>
+</html>
