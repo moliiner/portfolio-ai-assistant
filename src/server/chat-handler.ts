@@ -243,7 +243,12 @@ export function createSiteHandler(
       allowedOrigins: site.allowedOrigins,
       methods: ['GET', 'OPTIONS'],
     });
-    if (!cors.allowed) return errorResponse('forbidden_origin', cors.headers);
+    // Browsers omit `Origin` on same-origin GETs (e.g. the demo page served by this deployment),
+    // so a missing Origin is not a cross-site read. These settings are public anyway: CORS here
+    // only decides which other websites may read them from a browser.
+    if (!cors.allowed && origin !== null) {
+      return errorResponse('forbidden_origin', cors.headers);
+    }
 
     const body: PublicSiteConfig = {
       siteId: site.id,

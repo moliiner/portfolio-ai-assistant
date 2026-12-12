@@ -304,4 +304,10 @@ describe('GET /api/site', () => {
     expect(get('demo', 'https://evil.example.com').status).toBe(403);
     expect(get('nope').status).toBe(404);
   });
+
+  it('serves same-origin requests, which browsers send without an Origin header', () => {
+    const response = handle(new Request(`${API}/api/site?siteId=demo`));
+    expect(response.status).toBe(200);
+    expect(response.headers.get('access-control-allow-origin')).toBeNull();
+  });
 });

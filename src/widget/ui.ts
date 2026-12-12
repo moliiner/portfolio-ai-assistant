@@ -125,6 +125,7 @@ export class ChatWidget {
   private readonly store: HistoryStore;
   private strings: UiStrings;
   private site: PublicSiteConfig | undefined;
+  private siteLoading = false;
   private history: ChatMessage[];
   private streaming: { text: string; controller: AbortController } | undefined;
   private lastTruncated = false;
@@ -284,6 +285,8 @@ export class ChatWidget {
   }
 
   private async loadSite(): Promise<void> {
+    if (this.siteLoading) return;
+    this.siteLoading = true;
     try {
       this.site = await fetchSiteConfig(this.config.apiBase, this.config.siteId, this.fetchFn);
       if (this.error?.kind === 'config') this.error = undefined;
@@ -292,6 +295,8 @@ export class ChatWidget {
         kind: error instanceof ChatClientError ? error.kind : 'config',
         canResend: false,
       };
+    } finally {
+      this.siteLoading = false;
     }
     this.applyStrings();
     this.applyTheme();
@@ -467,13 +472,13 @@ export class ChatWidget {
 
     if (this.error) {
       nodes.push(this.errorBlock(this.error));
-    } else if (!this.site) {
+    } else if (this.siteLoading && !this.streaming) {
       // Site settings still loading (first ~100 ms): show activity, not an empty panel.
       nodes.push(this.typingIndicator());
     }
 
     this.messages.replaceChildren(...nodes);
-    this.messages.setAttribute('aria-busy', String(!this.site && !this.error));
+    this.messages.setAttribute('aria-busy', String(this.siteLoading));
     this.scrollToBottom();
   }
 

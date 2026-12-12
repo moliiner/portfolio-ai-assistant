@@ -197,6 +197,25 @@ describe('ChatWidget', () => {
     expect(root.querySelector('.messages')?.getAttribute('aria-busy')).toBe('true');
   });
 
+  it('does not show a loading indicator once loading the site settings has failed', async () => {
+    const fetchFn = vi.fn(async (input: RequestInfo | URL) =>
+      String(input).includes('/api/site')
+        ? Response.json({ error: 'forbidden_origin' }, { status: 403 })
+        : sse({ type: 'delta', text: 'Hi!' }, { type: 'done', truncated: false }),
+    );
+    widget = new ChatWidget(
+      { siteId: 'demo', apiBase: 'https://api.example.app', lang: 'en', theme: 'light' },
+      { fetchFn, storage: undefined },
+    );
+    widget.mount();
+    widget.open();
+    await flush();
+    const root = widget.host.shadowRoot as ShadowRoot;
+    expect(root.querySelector('.error')).not.toBeNull();
+    expect(root.querySelector('.typing')).toBeNull();
+    expect(root.querySelector('.messages')?.getAttribute('aria-busy')).toBe('false');
+  });
+
   it('traps Tab focus inside the panel on phones (full-screen modal)', async () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query.includes('max-width'),
