@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { defineConfig, type Plugin } from 'vite';
 
-/** Budget from the spec: the whole widget must stay under 30 KB gzipped. */
+/** The whole widget must stay under 30 KB gzipped. */
 const MAX_GZIP_BYTES = 30 * 1024;
 
 /** Fails the build if chatbot.js grows past the budget, and prints its size. */

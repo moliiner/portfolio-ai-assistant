@@ -58,7 +58,7 @@ export function createHistoryStore(storage: Storage | undefined, siteId: string)
       try {
         storage?.removeItem(key);
       } catch {
-        // Ignore.
+        // Nothing to clear.
       }
     },
   };

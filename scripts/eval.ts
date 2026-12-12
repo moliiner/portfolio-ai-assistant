@@ -40,7 +40,7 @@ interface CaseResult {
   latencyMs: number;
 }
 
-/** Same-origin requests are allowed by the API's CORS policy. */
+/** Sends the API's own origin, which its CORS policy always allows. */
 const fetchWithOrigin: typeof fetch = (input, init) =>
   fetch(input, {
     ...init,

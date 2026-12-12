@@ -3,9 +3,10 @@
  *
  * A request is allowed when its `Origin` is either one of the site's
  * `allowedOrigins` or the API's own origin (the demo page served from the same
- * deployment). Requests without an `Origin` header are rejected: every browser
- * sends one on cross-origin `fetch` POSTs, and scripts such as `npm run eval`
- * set it explicitly.
+ * deployment). Requests without an `Origin` header are rejected: browsers
+ * send one on every POST, and scripts such as `npm run eval` set it explicitly.
+ * (`GET /api/site` serves public settings, so it also accepts same-origin
+ * requests, which browsers send without `Origin`.)
  *
  * CORS only stops *browsers* on other websites from using the API; it is not
  * authentication. Abuse from non-browser clients is handled by rate limiting.

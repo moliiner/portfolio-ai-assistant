@@ -85,7 +85,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-/** Text a screen reader should hear for a Markdown answer (no "**", no raw URLs syntax). */
+/** Text a screen reader should hear for a Markdown answer, without Markdown syntax. */
 function plainText(markdown: string): string {
   const scratch = document.createElement('div');
   scratch.innerHTML = renderMarkdown(markdown);
@@ -96,9 +96,9 @@ function plainText(markdown: string): string {
  * The chat widget. All DOM lives in a Shadow DOM attached to one host element.
  *
  * Accessibility notes:
- * - On phones the full-screen panel traps Tab focus like a modal.
  * - The panel is a non-modal dialog labelled by its title; Escape closes it and
- *   focus returns to the launcher.
+ *   focus returns to the launcher. On phones it is full screen and traps Tab
+ *   focus like a modal.
  * - Streaming text is NOT announced chunk by chunk. A hidden live region
  *   announces "typing…" and then the full answer once, or the error message.
  * - Every control is a native <button>/<textarea>, so keyboard support is built in.

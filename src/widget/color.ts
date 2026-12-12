@@ -1,6 +1,6 @@
 /**
  * Colour helpers to keep a configurable brand colour WCAG AA compliant:
- * text placed on the primary colour switches between white and near-black,
+ * text placed on the primary colour switches between white and black,
  * whichever contrasts more.
  */
 
@@ -41,7 +41,7 @@ export const LIGHT_TEXT = '#ffffff';
  */
 export const DARK_TEXT = '#000000';
 
-/** Text colour for content drawn on `background`: whichever of white / near-black contrasts more. */
+/** Text colour for content drawn on `background`: white or black, whichever contrasts more. */
 export function readableTextOn(background: string): string {
   return contrastRatio(background, LIGHT_TEXT) >= contrastRatio(background, DARK_TEXT)
     ? LIGHT_TEXT

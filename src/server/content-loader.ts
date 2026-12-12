@@ -31,7 +31,7 @@ interface CacheEntry {
 export interface ContentLoader {
   /** Returns validated content for a site, from cache when fresh. */
   get(site: Pick<SiteConfig, 'id' | 'content'>): Promise<PortfolioContent>;
-  /** Clears the cache (tests, or an admin "reload" hook). */
+  /** Clears the cache. */
   clear(): void;
 }
 

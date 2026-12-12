@@ -1,8 +1,8 @@
 /**
  * Prints the system prompt the API would send for a site. No API key needed.
  *
- *   npm run prompt            # demo site
- *   npm run prompt -- demo
+ *   npm run prompt                 # demo site
+ *   npm run prompt -- <site-id>
  */
 import { createContentLoader } from '../src/server/content-loader.js';
 import { buildSystemPrompt } from '../src/server/prompt.js';

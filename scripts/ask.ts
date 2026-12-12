@@ -1,6 +1,6 @@
 /**
  * Asks the running API one question and prints the streamed answer.
- * Handy smoke test that avoids shell-quoting JSON (PowerShell mangles it).
+ * A quick smoke test that needs no hand-written JSON or curl.
  *
  *   npm run ask -- "¿Qué proyectos tiene Alex?"
  *   npm run ask -- "What does Alex do?" --lang en --site demo --url http://localhost:3000

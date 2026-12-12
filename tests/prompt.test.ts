@@ -46,7 +46,7 @@ describe('buildSystemPrompt', () => {
     expect(both).toContain('(email: sam@example.com, contact page: https://example.com/c)');
   });
 
-  // Each required behaviour from the spec must be stated explicitly.
+  // Each required behaviour must be stated explicitly.
   it.each([
     ['answer only from the content', /Answer only with information found in <portfolio_content>/],
     ['admit when it does not know', /say plainly that you don't have that information/],

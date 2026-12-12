@@ -4,7 +4,7 @@
  *   npm run dev   →  http://localhost:3000/demo/
  *
  * - /api/chat and /api/site run the same handlers as the Vercel functions.
- * - /chatbot.js is served from dist/ (built by `vite build --watch`, see package.json).
+ * - /chatbot.js is served from dist/ and rebuilt whenever the widget sources change.
  * - /demo/ and /examples/ are served as static files.
  *
  * Environment variables are read from .env.local (git-ignored).
@@ -34,7 +34,7 @@ const PORT = Number(process.env.PORT ?? 3000);
 const STATIC_ROUTES: [prefix: string, dir: string][] = [
   ['/demo/', join(ROOT, 'demo')],
   ['/examples/', join(ROOT, 'examples')],
-  ['/', join(ROOT, 'dist')], // chatbot.js
+  ['/', join(ROOT, 'dist')],
 ];
 
 const MIME: Record<string, string> = {
