@@ -21,6 +21,9 @@ const envSchema = z.object({
   RATE_LIMIT_WINDOW_SECONDS: positiveInt(600, 86_400),
   UPSTASH_REDIS_REST_URL: optionalString,
   UPSTASH_REDIS_REST_TOKEN: optionalString,
+  // Names used by Vercel's Upstash (Marketplace) integration for the same values.
+  KV_REST_API_URL: optionalString,
+  KV_REST_API_TOKEN: optionalString,
   ANALYTICS_LOGGING: z
     .string()
     .optional()

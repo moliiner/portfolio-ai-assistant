@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createMemoryRateLimiter, createRateLimiter } from '../src/server/rate-limit/index.js';
+import {
+  createMemoryRateLimiter,
+  createRateLimiter,
+  upstashCredentials,
+} from '../src/server/rate-limit/index.js';
 
 const WINDOW = 60_000;
 
@@ -76,6 +80,35 @@ describe('createRateLimiter', () => {
     expect(
       createRateLimiter(options, { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io' }).backend,
     ).toBe('memory');
+  });
+
+  it('accepts the variable names injected by the Vercel Upstash integration', () => {
+    expect(
+      upstashCredentials({ KV_REST_API_URL: 'https://kv.upstash.io', KV_REST_API_TOKEN: 'kv' }),
+    ).toEqual({ url: 'https://kv.upstash.io', token: 'kv' });
+    expect(
+      createRateLimiter(options, {
+        KV_REST_API_URL: 'https://kv.upstash.io',
+        KV_REST_API_TOKEN: 'kv',
+      }).backend,
+    ).toBe('upstash');
+  });
+
+  it('prefers the UPSTASH_* pair and never mixes pairs', () => {
+    expect(
+      upstashCredentials({
+        UPSTASH_REDIS_REST_URL: 'https://a.upstash.io',
+        UPSTASH_REDIS_REST_TOKEN: 'a',
+        KV_REST_API_URL: 'https://b.upstash.io',
+        KV_REST_API_TOKEN: 'b',
+      }),
+    ).toEqual({ url: 'https://a.upstash.io', token: 'a' });
+    expect(
+      upstashCredentials({
+        UPSTASH_REDIS_REST_URL: 'https://a.upstash.io',
+        KV_REST_API_TOKEN: 'b',
+      }),
+    ).toBeNull();
   });
 
   it('uses Upstash when both variables are set', () => {
