@@ -14,7 +14,7 @@
     "url": "https://github.com/moliiner/portfolio-ai-assistant/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "dev": "tsx watch dev/server.ts",
