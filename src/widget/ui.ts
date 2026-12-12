@@ -96,6 +96,7 @@ function plainText(markdown: string): string {
  * The chat widget. All DOM lives in a Shadow DOM attached to one host element.
  *
  * Accessibility notes:
+ * - On phones the full-screen panel traps Tab focus like a modal.
  * - The panel is a non-modal dialog labelled by its title; Escape closes it and
  *   focus returns to the launcher.
  * - Streaming text is NOT announced chunk by chunk. A hidden live region
@@ -261,6 +262,8 @@ export class ChatWidget {
       if (event.key === 'Escape') {
         event.stopPropagation();
         this.close();
+      } else if (event.key === 'Tab' && this.isFullScreen()) {
+        this.trapFocus(event);
       }
     });
 
@@ -458,18 +461,53 @@ export class ChatWidget {
       nodes.push(
         this.streaming.text
           ? this.bubble('assistant', this.streaming.text, 'streaming')
-          : el(
-              'div',
-              { class: 'message assistant typing', 'aria-hidden': 'true' },
-              '<span></span><span></span><span></span>',
-            ),
+          : this.typingIndicator(),
       );
     }
 
-    if (this.error) nodes.push(this.errorBlock(this.error));
+    if (this.error) {
+      nodes.push(this.errorBlock(this.error));
+    } else if (!this.site) {
+      // Site settings still loading (first ~100 ms): show activity, not an empty panel.
+      nodes.push(this.typingIndicator());
+    }
 
     this.messages.replaceChildren(...nodes);
+    this.messages.setAttribute('aria-busy', String(!this.site && !this.error));
     this.scrollToBottom();
+  }
+
+  private typingIndicator(): HTMLElement {
+    return el(
+      'div',
+      { class: 'message assistant typing', 'aria-hidden': 'true' },
+      '<span></span><span></span><span></span>',
+    );
+  }
+
+  /** On phones the panel covers the page, so it behaves as a modal dialog. */
+  private isFullScreen(): boolean {
+    return typeof matchMedia === 'function' && matchMedia('(max-width: 480px)').matches;
+  }
+
+  /** Keeps Tab / Shift+Tab cycling inside the panel. */
+  private trapFocus(event: KeyboardEvent): void {
+    const focusable = [
+      ...this.panel.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]',
+      ),
+    ];
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first || !last) return;
+    const active = this.shadow.activeElement;
+    if (event.shiftKey && (active === first || !this.panel.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   private bubble(role: ChatMessage['role'], content: string, extraClass = ''): HTMLElement {

@@ -185,6 +185,51 @@ describe('ChatWidget', () => {
     expect(widget.host.lang).toBe('ko');
   });
 
+  it('shows a loading indicator while the site settings are loading', () => {
+    widget = new ChatWidget(
+      { siteId: 'demo', apiBase: 'https://api.example.app', lang: 'en', theme: 'light' },
+      { fetchFn: () => new Promise<Response>(() => undefined), storage: undefined },
+    );
+    widget.mount();
+    widget.open();
+    const root = widget.host.shadowRoot as ShadowRoot;
+    expect(root.querySelector('.typing')).not.toBeNull();
+    expect(root.querySelector('.messages')?.getAttribute('aria-busy')).toBe('true');
+  });
+
+  it('traps Tab focus inside the panel on phones (full-screen modal)', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('max-width'),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    try {
+      const { widget, $, root } = await setup();
+      widget.open();
+      const panel = $('[role="dialog"]');
+      const resetButton = root.querySelector<HTMLElement>('.header .icon-button');
+      const suggestions = root.querySelectorAll<HTMLElement>('.suggestion');
+      const lastSuggestion = suggestions[suggestions.length - 1];
+
+      // Shift+Tab from the first control wraps to the last one, and vice versa.
+      resetButton?.focus();
+      panel.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+      );
+      const last = root.activeElement;
+      expect(last).not.toBe(resetButton);
+      expect(panel.contains(last)).toBe(true);
+
+      (last as HTMLElement).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
+      );
+      expect(root.activeElement).toBe(resetButton);
+      expect(lastSuggestion).toBeDefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('disables sending for empty input and shows the counter near the limit', async () => {
     const { widget, $ } = await setup();
     widget.open();
