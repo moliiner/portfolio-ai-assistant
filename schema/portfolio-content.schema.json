@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Path or URL of this JSON Schema, for editors",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "One-line professional title, e.g. \"Full-stack developer\""
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Short bio in the first person or third person"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "availability": {
+          "description": "e.g. \"Open to remote full-time roles from June 2026\"",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": ["name", "headline", "summary"]
+    },
+    "experience": {
+      "default": [],
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+            "description": "Date as \"YYYY\" or \"YYYY-MM\""
+          },
+          "end": {
+            "description": "Omit or null for a current position",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+                "description": "Date as \"YYYY\" or \"YYYY-MM\""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "highlights": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "stack": {
+            "default": [],
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          }
+        },
+        "required": ["role", "company", "start"]
+      }
+    },
+    "education": {
+      "default": [],
+      "maxItems": 15,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "institution": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+            "description": "Date as \"YYYY\" or \"YYYY-MM\""
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+                "description": "Date as \"YYYY\" or \"YYYY-MM\""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": ["degree", "institution"]
+      }
+    },
+    "certifications": {
+      "default": [],
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+            "description": "Date as \"YYYY\" or \"YYYY-MM\""
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri",
+            "description": "Absolute http(s) URL"
+          }
+        },
+        "required": ["name", "issuer"]
+      }
+    },
+    "projects": {
+      "default": [],
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          },
+          "stack": {
+            "default": [],
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "year": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+            "description": "Date as \"YYYY\" or \"YYYY-MM\""
+          },
+          "role": {
+            "description": "What the owner did in this project",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "highlights": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "links": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "format": "uri",
+                  "description": "Absolute http(s) URL"
+                }
+              },
+              "required": ["label", "url"]
+            }
+          }
+        },
+        "required": ["name", "description"]
+      }
+    },
+    "skills": {
+      "default": [],
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "e.g. \"Languages\", \"Frontend\", \"Cloud\""
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          }
+        },
+        "required": ["category", "items"]
+      }
+    },
+    "languages": {
+      "default": [],
+      "maxItems": 15,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "level": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "e.g. \"Native\", \"C1\", \"Professional working proficiency\""
+          }
+        },
+        "required": ["language", "level"]
+      }
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "format": "email",
+          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 500,
+          "format": "uri",
+          "description": "Absolute http(s) URL"
+        },
+        "linkedin": {
+          "type": "string",
+          "maxLength": 500,
+          "format": "uri",
+          "description": "Absolute http(s) URL"
+        },
+        "github": {
+          "type": "string",
+          "maxLength": 500,
+          "format": "uri",
+          "description": "Absolute http(s) URL"
+        },
+        "other": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 500,
+                "format": "uri",
+                "description": "Absolute http(s) URL"
+              }
+            },
+            "required": ["label", "url"]
+          }
+        }
+      }
+    },
+    "faqs": {
+      "default": [],
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          }
+        },
+        "required": ["question", "answer"]
+      }
+    }
+  },
+  "required": ["schemaVersion", "profile", "contact"],
+  "title": "Portfolio content",
+  "description": "Everything the portfolio assistant is allowed to know about the portfolio owner. Anything not in this file is, for the assistant, unknown."
+}

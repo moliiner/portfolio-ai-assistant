@@ -1,0 +1,117 @@
+{
+  "$schema": "../schema/portfolio-content.schema.json",
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Alex Rivera",
+    "headline": "Full-stack developer focused on TypeScript and cloud-native web apps",
+    "summary": "I build fast, accessible web applications end to end, from the database schema to the last pixel. I enjoy turning fuzzy product ideas into small, well-tested increments, and I care about developer experience as much as user experience. This is a fictional profile used to demo the portfolio assistant.",
+    "location": "Valencia, Spain (open to remote)",
+    "availability": "Open to full-time remote roles from March 2027."
+  },
+  "experience": [
+    {
+      "role": "Full-stack Developer",
+      "company": "Nimbus Labs (fictional)",
+      "location": "Remote",
+      "start": "2024-02",
+      "end": null,
+      "summary": "Product engineer in a 6-person team building a scheduling SaaS for clinics.",
+      "highlights": [
+        "Led the migration of the booking frontend from a legacy SPA to Next.js, cutting the largest contentful paint from 4.1 s to 1.6 s.",
+        "Designed the notification service (Node.js, PostgreSQL, a job queue) that sends around 40,000 reminders per day.",
+        "Introduced end-to-end tests with Playwright and raised coverage of critical flows to 85%."
+      ],
+      "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "AWS", "Playwright"]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Orbital Commerce (fictional)",
+      "location": "Madrid, Spain",
+      "start": "2021-09",
+      "end": "2024-01",
+      "summary": "Frontend developer in the checkout team of a mid-size e-commerce platform.",
+      "highlights": [
+        "Rebuilt the checkout as an accessible, WCAG 2.1 AA compliant flow.",
+        "Created a shared component library in React and Storybook used by 4 teams."
+      ],
+      "stack": ["React", "TypeScript", "Storybook", "Jest", "GraphQL"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc in Computer Engineering",
+      "institution": "Universidad Ficticia de Valencia",
+      "start": "2017",
+      "end": "2021",
+      "summary": "Final project: a real-time collaborative whiteboard using WebSockets and CRDTs."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Developer – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2025-05"
+    },
+    {
+      "name": "Professional Scrum Master I",
+      "issuer": "Scrum.org",
+      "date": "2023-10"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TrailMate",
+      "description": "A progressive web app for planning hiking routes offline, with elevation profiles and shared trip lists.",
+      "stack": ["SvelteKit", "TypeScript", "IndexedDB", "Leaflet", "Cloudflare Workers"],
+      "year": "2025",
+      "role": "Solo side project: design, development and deployment.",
+      "highlights": [
+        "Works fully offline thanks to a service worker and IndexedDB caching of map tiles.",
+        "Around 1,200 monthly active users after launching on a hiking forum."
+      ],
+      "links": [
+        { "label": "Live demo", "url": "https://trailmate.example.com" },
+        { "label": "Source code", "url": "https://github.example.com/alex-rivera/trailmate" }
+      ]
+    },
+    {
+      "name": "Ledgerly",
+      "description": "An open-source personal finance dashboard that imports bank CSV files and categorises transactions with simple rules.",
+      "stack": ["React", "Vite", "Node.js", "SQLite", "Chart.js"],
+      "year": "2023",
+      "role": "Creator and maintainer.",
+      "highlights": ["Rule engine with unit tests for 30+ bank CSV formats."],
+      "links": [
+        { "label": "Source code", "url": "https://github.example.com/alex-rivera/ledgerly" }
+      ]
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "items": ["TypeScript", "JavaScript", "SQL", "Python"] },
+    { "category": "Frontend", "items": ["React", "Next.js", "SvelteKit", "CSS", "Accessibility"] },
+    { "category": "Backend", "items": ["Node.js", "PostgreSQL", "REST", "GraphQL"] },
+    { "category": "Cloud & tooling", "items": ["AWS", "Vercel", "Docker", "GitHub Actions"] },
+    { "category": "Testing", "items": ["Vitest", "Jest", "Playwright"] }
+  ],
+  "languages": [
+    { "language": "Spanish", "level": "Native" },
+    { "language": "English", "level": "C1 (professional working proficiency)" },
+    { "language": "Korean", "level": "A2 (beginner)" }
+  ],
+  "contact": {
+    "email": "alex.rivera@example.com",
+    "website": "https://alexrivera.example.com",
+    "linkedin": "https://www.linkedin.example.com/in/alex-rivera",
+    "github": "https://github.example.com/alex-rivera"
+  },
+  "faqs": [
+    {
+      "question": "Are you open to relocation?",
+      "answer": "I prefer remote work, but I would consider relocating within the EU for the right role."
+    },
+    {
+      "question": "What kind of team do you enjoy working in?",
+      "answer": "Small, product-focused teams where engineers talk directly to users and ship often."
+    }
+  ]
+}

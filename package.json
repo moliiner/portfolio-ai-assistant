@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "schema": "tsx scripts/generate-json-schema.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run schema -- --check && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -32,5 +33,8 @@
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }
