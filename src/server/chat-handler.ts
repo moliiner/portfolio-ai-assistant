@@ -163,7 +163,11 @@ export function createChatHandler(deps: HandlerDeps): (request: Request) => Prom
             const result = next.value;
             // A refusal or an empty completion would leave an empty bubble in the UI.
             controller.enqueue(
-              encodeSseEvent(sentText ? { type: 'done' } : { type: 'error', code: 'unavailable' }),
+              encodeSseEvent(
+                sentText
+                  ? { type: 'done', truncated: result.stopReason === 'max_tokens' }
+                  : { type: 'error', code: 'unavailable' },
+              ),
             );
             deps.logger.log({
               siteId: site.id,

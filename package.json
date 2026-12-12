@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "schema": "tsx scripts/generate-json-schema.ts",
     "prompt": "tsx scripts/print-prompt.ts",
+    "ask": "tsx scripts/ask.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run schema -- --check && npm test"
   },
   "devDependencies": {

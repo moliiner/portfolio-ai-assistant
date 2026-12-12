@@ -100,8 +100,16 @@ describe('POST /api/chat', () => {
       { type: 'delta', text: 'Alex ' },
       { type: 'delta', text: 'builds ' },
       { type: 'delta', text: 'web apps.' },
-      { type: 'done' },
+      { type: 'done', truncated: false },
     ]);
+  });
+
+  it('flags answers cut off by max_tokens so the widget can say so', async () => {
+    const { handle } = setup({
+      streamReply: fakeStreamer(['A long answer that'], { ...usage, stopReason: 'max_tokens' }),
+    });
+    const events = await readEvents(await handle(chatRequest(validBody)));
+    expect(events.at(-1)).toEqual({ type: 'done', truncated: true });
   });
 
   it('passes the system prompt, trimmed history and language to the model', async () => {

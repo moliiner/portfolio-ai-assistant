@@ -70,7 +70,10 @@ export type ChatErrorCode = (typeof CHAT_ERROR_CODES)[number];
 
 /** Server-sent events emitted by `/api/chat`, one JSON object per `data:` line. */
 export type ChatStreamEvent =
-  { type: 'delta'; text: string } | { type: 'done' } | { type: 'error'; code: ChatErrorCode };
+  | { type: 'delta'; text: string }
+  /** `truncated` is true when the answer hit max_tokens and was cut off. */
+  | { type: 'done'; truncated: boolean }
+  | { type: 'error'; code: ChatErrorCode };
 
 /** JSON body of non-streaming error responses (4xx/5xx before the stream starts). */
 export interface ChatErrorBody {
