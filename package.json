@@ -5,6 +5,14 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moliiner/portfolio-ai-assistant.git"
+  },
+  "homepage": "https://portfolio-ai-assistant-pied.vercel.app",
+  "bugs": {
+    "url": "https://github.com/moliiner/portfolio-ai-assistant/issues"
+  },
   "engines": {
     "node": ">=20"
   },
