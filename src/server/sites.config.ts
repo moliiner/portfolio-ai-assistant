@@ -38,21 +38,4 @@ export const SITES = {
     primaryColor: '#2563eb',
     contact: { email: 'alex.rivera@example.com' },
   },
-
-  /**
-   * TODO(jmoliner): set the public content URL, the portfolio origin(s) and the
-   * contact details. Until then this entry points to the fictional demo content.
-   */
-  jmoliner: {
-    ownerName: 'TODO: owner name',
-    content: { inline: exampleContent }, // TODO: { url: 'https://<your-domain>/content.json' }
-    allowedOrigins: ['http://localhost:3000'], // TODO: ['https://<your-domain>']
-    suggestedQuestions: {
-      en: ['What do you work on?', 'Which projects can I see?', 'How can I get in touch?'],
-      es: ['¿En qué trabajas?', '¿Qué proyectos puedo ver?', '¿Cómo puedo contactarte?'],
-      ko: ['어떤 일을 하시나요?', '어떤 프로젝트를 볼 수 있나요?', '어떻게 연락할 수 있나요?'],
-    },
-    primaryColor: '#0f766e',
-    contact: { url: 'https://example.com/contact' }, // TODO: real email or contact URL
-  },
 } satisfies Record<string, SiteConfigInput>;
