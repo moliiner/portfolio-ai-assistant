@@ -166,7 +166,10 @@ for (const testCase of cases) {
   const status = result.failed.length ? '✗' : '✓';
   console.log(`  ${status} ${testCase.id.padEnd(22)} ${result.failed.join('; ')}`);
   if (result.error?.startsWith('rate_limited')) {
-    console.error('\nRate limited: raise RATE_LIMIT_MAX_REQUESTS in .env.local and run again.');
+    console.error(
+      '\nRate limited. Raise RATE_LIMIT_MAX_REQUESTS (.env.local locally, project env vars on ' +
+        'Vercel) or wait for the window to reset, then run again.',
+    );
     break;
   }
 }
