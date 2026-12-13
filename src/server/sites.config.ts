@@ -38,4 +38,36 @@ export const SITES = {
     primaryColor: '#2563eb',
     contact: { email: 'alex.rivera@example.com' },
   },
+
+  /** Javier Moliner's portfolio (ASP.NET Core site, content served from its wwwroot). */
+  'javier-moliner': {
+    ownerName: 'Javier Moliner',
+    // Served from the ASP.NET site's wwwroot/content.json.
+    content: { url: 'https://www.jmoliner-developer.es/content.json' },
+    allowedOrigins: [
+      'https://www.jmoliner-developer.es',
+      // Local development of the ASP.NET site (dotnet run).
+      'http://localhost:5191',
+      'https://localhost:7291',
+    ],
+    suggestedQuestions: {
+      en: [
+        'What experience does Javier have?',
+        'What data projects has Javier built?',
+        'Is Javier available for work?',
+      ],
+      es: [
+        '¿Qué experiencia tiene Javier?',
+        '¿Qué proyectos de datos ha hecho Javier?',
+        '¿Está Javier disponible para trabajar?',
+      ],
+      ko: [
+        'Javier는 어떤 경력이 있나요?',
+        'Javier가 만든 데이터 프로젝트는 무엇인가요?',
+        'Javier는 지금 바로 일할 수 있나요?',
+      ],
+    },
+    primaryColor: '#3b82f6',
+    contact: { email: 'jamolnav@gmail.com' },
+  },
 } satisfies Record<string, SiteConfigInput>;
