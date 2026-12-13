@@ -233,11 +233,12 @@ export class ChatWidget {
   }
 
   get isOpen(): boolean {
-    return !this.panel.hidden;
+    return this.host.hasAttribute('data-open');
   }
 
   open(): void {
     if (this.isOpen) return;
+    this.panel.classList.remove('closing');
     this.panel.hidden = false;
     this.host.setAttribute('data-open', '');
     this.launcher.setAttribute('aria-expanded', 'true');
@@ -248,10 +249,10 @@ export class ChatWidget {
 
   close(): void {
     if (!this.isOpen) return;
-    this.panel.hidden = true;
     this.host.removeAttribute('data-open');
     this.launcher.setAttribute('aria-expanded', 'false');
     this.launcher.focus();
+    this.hidePanelAnimated();
   }
 
   toggle(): void {
@@ -508,6 +509,32 @@ export class ChatWidget {
       { class: 'message assistant typing', 'aria-hidden': 'true' },
       '<span></span><span></span><span></span>',
     );
+  }
+
+  /**
+   * Plays the closing animation, then hides the panel. Without an animation
+   * (reduced motion, or no CSS animations) it is hidden right away.
+   */
+  private hidePanelAnimated(): void {
+    const hide = () => {
+      if (this.isOpen) return; // reopened while closing
+      this.panel.classList.remove('closing');
+      this.panel.hidden = true;
+    };
+    this.panel.classList.add('closing');
+    const animation = getComputedStyle(this.panel).animationName;
+    if (!animation || animation === 'none') {
+      hide();
+      return;
+    }
+    const finish = (event?: Event) => {
+      if (event && event.target !== this.panel) return; // an animation inside the panel
+      clearTimeout(fallback);
+      this.panel.removeEventListener('animationend', finish);
+      hide();
+    };
+    this.panel.addEventListener('animationend', finish);
+    const fallback = setTimeout(finish, 400);
   }
 
   /** On phones the panel covers the page, so it behaves as a modal dialog. */

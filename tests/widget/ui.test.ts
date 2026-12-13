@@ -78,6 +78,25 @@ describe('ChatWidget', () => {
     expect($('#paa-title').textContent).toBe('Ask about Alex Rivera');
   });
 
+  it('keeps the panel visible until its closing animation ends', async () => {
+    const { widget, $ } = await setup();
+    widget.open();
+    const panel = $('[role="dialog"]');
+    vi.stubGlobal('getComputedStyle', () => ({ animationName: 'paa-panel-out' }));
+    try {
+      widget.close();
+      expect(widget.isOpen).toBe(false);
+      expect(panel.hidden).toBe(false);
+      expect(panel.classList.contains('closing')).toBe(true);
+
+      panel.dispatchEvent(new Event('animationend'));
+      expect(panel.hidden).toBe(true);
+      expect(panel.classList.contains('closing')).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('shows the greeting, suggested questions and the AI disclaimer when opened', async () => {
     const { widget, $, root } = await setup();
     widget.open();

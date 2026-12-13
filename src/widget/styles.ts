@@ -38,6 +38,7 @@ button, textarea { font: inherit; color: inherit; }
   transition: transform 0.15s ease;
 }
 .launcher:hover { transform: scale(1.05); }
+:host([data-open]) .launcher { transform: scale(0.9); }
 .launcher svg { display: block; width: 100%; height: 100%; }
 
 .panel {
@@ -49,6 +50,16 @@ button, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--paa-border); border-radius: 16px;
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
   overflow: hidden;
+  transform-origin: bottom right;
+  animation: paa-panel-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.panel.closing { animation: paa-panel-out 0.16s ease-in forwards; }
+
+@keyframes paa-panel-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+}
+@keyframes paa-panel-out {
+  to { opacity: 0; transform: translateY(12px) scale(0.92); }
 }
 
 .header {
@@ -142,11 +153,12 @@ button, textarea { font: inherit; color: inherit; }
   .panel {
     position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
     border: none; border-radius: 0;
+    transform-origin: bottom center;
   }
   :host([data-open]) .launcher { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .launcher, .typing span { transition: none; animation: none; }
+  .launcher, .panel, .panel.closing, .typing span { transition: none; animation: none; }
 }
 `;
