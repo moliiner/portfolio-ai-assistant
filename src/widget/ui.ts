@@ -59,7 +59,27 @@ const PALETTES = {
 } as const;
 
 const ICONS = {
-  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  launcher:
+    '<svg viewBox="0 0 512 512" aria-hidden="true">' +
+    '<defs>' +
+    '<linearGradient id="paa-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D5BFF"/><stop offset="1" stop-color="#22B8CF"/></linearGradient>' +
+    '<linearGradient id="paa-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8ECFF"/></linearGradient>' +
+    '<filter id="paa-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1B1464" flood-opacity="0.28"/></filter>' +
+    '</defs>' +
+    '<rect width="512" height="512" rx="112" fill="url(#paa-bg)"/>' +
+    '<g filter="url(#paa-shadow)">' +
+    '<line x1="256" y1="138" x2="256" y2="96" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>' +
+    '<circle cx="256" cy="88" r="20" fill="#FFD166"/>' +
+    '<path d="M150 138H362A58 58 0 0 1 420 196V318A58 58 0 0 1 362 376H232L168 428L176 376H150A58 58 0 0 1 92 318V196A58 58 0 0 1 150 138Z" fill="url(#paa-face)"/>' +
+    '<rect x="70" y="222" width="26" height="72" rx="13" fill="#FFFFFF"/>' +
+    '<rect x="416" y="222" width="26" height="72" rx="13" fill="#FFFFFF"/>' +
+    '</g>' +
+    '<rect x="136" y="190" width="240" height="124" rx="62" fill="#1E1B4B"/>' +
+    '<circle cx="204" cy="244" r="22" fill="#5EEAD4"/><circle cx="308" cy="244" r="22" fill="#5EEAD4"/>' +
+    '<circle cx="212" cy="236" r="7" fill="#FFFFFF" opacity="0.85"/><circle cx="316" cy="236" r="7" fill="#FFFFFF" opacity="0.85"/>' +
+    '<path d="M226 280Q256 302 286 280" fill="none" stroke="#5EEAD4" stroke-width="10" stroke-linecap="round"/>' +
+    '<circle cx="226" cy="344" r="9" fill="#6D5BFF"/><circle cx="256" cy="344" r="9" fill="#6D5BFF" opacity="0.7"/><circle cx="286" cy="344" r="9" fill="#6D5BFF" opacity="0.45"/>' +
+    '</svg>',
   close:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -153,7 +173,7 @@ export class ChatWidget {
     this.launcher = el(
       'button',
       { class: 'launcher', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'paa-panel' },
-      ICONS.chat,
+      ICONS.launcher,
     );
 
     this.panel = el('section', {

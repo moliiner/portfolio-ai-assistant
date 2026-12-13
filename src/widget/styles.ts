@@ -31,17 +31,17 @@ button, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--paa-focus); outline-offset: 2px; }
 
 .launcher {
-  width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
-  display: grid; place-items: center;
-  background: var(--paa-primary); color: var(--paa-on-primary);
+  width: 60px; height: 60px; padding: 0; border: none; cursor: pointer;
+  border-radius: 22%; /* matches the icon's rounded corners */
+  display: block; background: transparent;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
   transition: transform 0.15s ease;
 }
 .launcher:hover { transform: scale(1.05); }
-.launcher svg { width: 26px; height: 26px; }
+.launcher svg { display: block; width: 100%; height: 100%; }
 
 .panel {
-  position: absolute; right: 0; bottom: 72px;
+  position: absolute; right: 0; bottom: 76px;
   width: min(380px, calc(100vw - 40px));
   height: min(600px, calc(100vh - 120px));
   display: flex; flex-direction: column;
