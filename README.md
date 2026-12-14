@@ -12,10 +12,12 @@ It takes one `<script>` tag to add. The widget has no runtime dependencies and r
 Shadow DOM, so it can't clash with the host page's CSS. Answers stream token by token, with a
 median time to first token of about 0.5 s.
 
-**Live demo:** https://portfolio-ai-assistant-pied.vercel.app (the portfolio of a fictional
-developer, _Alex Rivera_)
+**See it live:** on my own portfolio, [jmoliner-developer.es](https://www.jmoliner-developer.es),
+where it answers from the site's published content. A standalone
+[demo page](https://portfolio-ai-assistant-pied.vercel.app) with fictional sample content is
+also available.
 
-![Demo of the chat widget answering in English, Spanish and Korean](docs/demo.gif)
+![The chat widget on jmoliner-developer.es, answering in Spanish, English and Korean](docs/demo.gif)
 
 ---
 
@@ -218,7 +220,7 @@ npm run dev                    # http://localhost:3000/demo/
 | Command                                         | What it does                                                               |
 | ----------------------------------------------- | -------------------------------------------------------------------------- |
 | `npm run dev`                                   | API + demo page + widget rebuilt on save                                   |
-| `npm run ask -- "What does Alex do?" --lang es` | Ask one question from the terminal and stream the answer                   |
+| `npm run ask -- "What projects are listed?" --lang es` | Ask one question from the terminal and stream the answer                   |
 | `npm run prompt`                                | Print the system prompt the model receives                                 |
 | `npm run eval`                                  | Run the eval suite against `localhost:3000` (`--url` for another endpoint) |
 | `npm run translate`                             | Translate a content file into other languages                              |
