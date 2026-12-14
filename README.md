@@ -217,15 +217,15 @@ cp .env.example .env.local     # then add your ANTHROPIC_API_KEY
 npm run dev                    # http://localhost:3000/demo/
 ```
 
-| Command                                         | What it does                                                               |
-| ----------------------------------------------- | -------------------------------------------------------------------------- |
-| `npm run dev`                                   | API + demo page + widget rebuilt on save                                   |
+| Command                                                | What it does                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `npm run dev`                                          | API + demo page + widget rebuilt on save                                   |
 | `npm run ask -- "What projects are listed?" --lang es` | Ask one question from the terminal and stream the answer                   |
-| `npm run prompt`                                | Print the system prompt the model receives                                 |
-| `npm run eval`                                  | Run the eval suite against `localhost:3000` (`--url` for another endpoint) |
-| `npm run translate`                             | Translate a content file into other languages                              |
-| `npm run check`                                 | Typecheck, lint, format check, schema check and tests                      |
-| `npm run build`                                 | Build `dist/chatbot.js` and the static pages                               |
+| `npm run prompt`                                       | Print the system prompt the model receives                                 |
+| `npm run eval`                                         | Run the eval suite against `localhost:3000` (`--url` for another endpoint) |
+| `npm run translate`                                    | Translate a content file into other languages                              |
+| `npm run check`                                        | Typecheck, lint, format check, schema check and tests                      |
+| `npm run build`                                        | Build `dist/chatbot.js` and the static pages                               |
 
 ## Project structure
 
