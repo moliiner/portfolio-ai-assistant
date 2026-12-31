@@ -3,111 +3,116 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Alex Rivera — Portfolio (demo)</title>
-    <meta name="description" content="Fictional portfolio used to demo portfolio-ai-assistant." />
-    <style>
-      /* A plain portfolio page… */
-      body {
-        margin: 0;
-        font-family: Georgia, serif;
-        background: #faf7f2;
-        color: #222;
-        line-height: 1.6;
-      }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 48px 24px 120px;
-      }
-      h1 {
-        font-size: 2.4rem;
-        margin-bottom: 0;
-      }
-      .tag {
-        color: #555;
-        margin-top: 4px;
-      }
-      .note {
-        background: #fff;
-        border-left: 4px solid #2563eb;
-        padding: 12px 16px;
-        font-family: system-ui, sans-serif;
-        font-size: 0.95rem;
-      }
-      .controls {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      /* …with deliberately hostile global CSS. None of it reaches the widget,
-         which renders inside a Shadow DOM. */
-      * {
-        letter-spacing: 0.02em !important;
-      }
-      button {
-        background: #c1121f;
-        color: #fff;
-        border: 3px dashed #000;
-        font-family: 'Courier New', monospace;
-        text-transform: uppercase;
-        padding: 6px 12px;
-      }
-      div,
-      section {
-        box-sizing: content-box;
-      }
-      p {
-        font-size: 18px;
-      }
-    </style>
+    <title>Alex Rivera, full-stack developer (Portfolio AI Assistant demo)</title>
+    <meta
+      name="description"
+      content="Try Portfolio AI Assistant on a fictional portfolio: ask a question and check the answer against the page. In English, Spanish, Korean and Japanese."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css"
+    />
+    <link rel="stylesheet" href="/demo/demo.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%230f6b4f' d='M17 5H31A13 13 0 0 1 44 18V42.5A1.5 1.5 0 0 1 41.6 43.7L34 38H17A13 13 0 0 1 4 25V18A13 13 0 0 1 17 5Z'/%3E%3Cpath stroke='%23fff' stroke-width='5' stroke-linecap='round' d='M17.5 17.5v10M30.5 17.5v10M24 27.5v0'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Before the first paint: the visitor's theme and language.
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+      document.documentElement.lang =
+        navigator.languages
+          .map((tag) => tag.slice(0, 2))
+          .find((lang) => ['en', 'es', 'ko', 'ja'].includes(lang)) ?? 'en';
+    </script>
   </head>
   <body>
-    <main>
-      <h1>Alex Rivera</h1>
-      <p class="tag">Full-stack developer · TypeScript · Cloud-native web apps</p>
-
-      <p class="note">
-        <strong>Demo page.</strong> Alex Rivera is a fictional person. Open the chat bubble in the
-        bottom-right corner and ask about Alex's experience, projects or skills — in English,
-        Spanish or Korean. This page ships intentionally hostile global CSS (red dashed buttons,
-        monospace uppercase text) to show that the widget's Shadow DOM keeps its styles isolated.
-      </p>
-
-      <h2>About</h2>
-      <p>
-        I build fast, accessible web applications end to end, from the database schema to the last
-        pixel. Currently a full-stack developer at Nimbus Labs (fictional).
-      </p>
-
-      <h2>Widget language</h2>
-      <p>
-        The widget picks its UI language from <code>data-lang</code>, then
-        <code>&lt;html lang&gt;</code>, then the browser. You can also switch it at runtime:
-      </p>
-      <div class="controls">
-        <button type="button" data-lang="en">English</button>
-        <button type="button" data-lang="es">Español</button>
-        <button type="button" data-lang="ko">한국어</button>
-        <button type="button" id="open">Open the assistant</button>
+    <header class="band">
+      <div class="wrap bar">
+        <p>
+          <span data-t="demoNote"></span>
+          <a href="https://github.com/moliiner/portfolio-ai-assistant" data-t="source"></a>
+        </p>
+        <div class="controls">
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="es" lang="es">Español</button>
+          <button type="button" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-lang="ja" lang="ja">日本語</button>
+          <button type="button" id="theme" data-t-label="theme">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div class="wrap hero">
+        <h1>Alex Rivera</h1>
+        <p class="headline" id="headline"></p>
+        <p class="facts" id="facts"></p>
+        <p class="actions">
+          <button type="button" class="primary" id="open" data-t="open"></button>
+          <a id="file" data-t="file"></a>
+        </p>
+        <ol class="timeline" id="timeline" data-t-label="timeline"></ol>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2 data-t="experience"></h2>
+        <div>
+          <div id="experience"></div>
+          <button type="button" class="ask" data-t="askExperience"></button>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="projects"></h2>
+        <div>
+          <div id="projects"></div>
+          <button type="button" class="ask" data-t="askProjects"></button>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="education"></h2>
+        <div id="education"></div>
+      </section>
+      <section>
+        <h2 data-t="skills"></h2>
+        <div>
+          <dl id="skills"></dl>
+          <p data-t="missing"></p>
+          <button type="button" class="ask" data-t="askSkills"></button>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="install"></h2>
+        <div>
+          <p data-t="installText"></p>
+          <pre tabindex="0"><code>&lt;script
+  src="https://&lt;your-deployment&gt;/chatbot.js"
+  data-site-id="myportfolio"
+  defer
+&gt;&lt;/script&gt;</code></pre>
+          <p>
+            <a
+              href="https://github.com/moliiner/portfolio-ai-assistant#add-it-to-a-portfolio-in-3-steps"
+              data-t="guide"
+            ></a>
+          </p>
+        </div>
+      </section>
     </main>
 
     <!-- The one-line install: -->
     <script src="/chatbot.js" data-site-id="demo" data-lang="auto" data-theme="auto" defer></script>
-
-    <script>
-      for (const button of document.querySelectorAll('[data-lang]')) {
-        button.addEventListener('click', () => {
-          document.documentElement.lang = button.dataset.lang;
-          window.PortfolioAssistant?.setLanguage(button.dataset.lang);
-          window.PortfolioAssistant?.open();
-        });
-      }
-      document.getElementById('open').addEventListener('click', () => {
-        window.PortfolioAssistant?.open();
-      });
-    </script>
+    <script type="module" src="/demo/demo.js"></script>
   </body>
 </html>

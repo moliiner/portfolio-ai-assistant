@@ -1,23 +1,24 @@
 # Portfolio AI Assistant
 
 [![CI](https://github.com/moliiner/portfolio-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/moliiner/portfolio-ai-assistant/actions/workflows/ci.yml)
-![Widget size](https://img.shields.io/badge/widget-~10%20KB%20gzip-blue)
+![Widget size](https://img.shields.io/badge/widget-~12%20KB%20gzip-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 An embeddable AI chatbot for any portfolio website. Visitors ask about the owner's experience,
 projects or skills and get short answers **based only on the portfolio's own content**, in
-**their own language** (English, Spanish and Korean included).
+**their own language** (English, Spanish, Korean and
+Japanese included).
 
 It takes one `<script>` tag to add. The widget has no runtime dependencies and renders in a
 Shadow DOM, so it can't clash with the host page's CSS. Answers stream token by token, with a
-median time to first token of about 0.5 s.
+median time to first token under one second.
 
 **See it live:** on my own portfolio, [jmoliner-developer.es](https://www.jmoliner-developer.es),
 where it answers from the site's published content. A standalone
-[demo page](https://portfolio-ai-assistant-pied.vercel.app) with fictional sample content is
-also available.
+[demo page](https://portfolio-ai-assistant-pied.vercel.app) with a fictional portfolio lets you
+ask a question and check the answer against the page.
 
-![The chat widget on jmoliner-developer.es, answering in Spanish, English and Korean](docs/demo.gif)
+![The chat widget on jmoliner-developer.es, answering in English, Japanese and Korean](docs/demo.gif)
 
 ---
 
@@ -28,8 +29,13 @@ also available.
 - **Multilingual.** It replies in the language of the visitor's latest message. The interface
   (greeting, suggested questions, errors) follows `data-lang`, then `<html lang>`, then
   `navigator.language`, then English.
+- **Built for Korean and Japanese too.** Enter never sends a half-typed Korean or Japanese word,
+  each script gets its own font order and line breaking, and answers use the polite register a
+  recruiter expects.
 - **Hardened against prompt injection.** Role changes, "ignore your instructions" requests and
   attempts to read the system prompt are refused. The eval suite covers all three.
+- **Always a next step.** Suggested questions stay available after each answer, next to a link to
+  the owner's contact page.
 - **Streaming UX.** Server-Sent Events, a typing indicator, friendly errors with a retry button
   (offline, rate limited, unavailable), and a notice when an answer was cut short.
 - **Accessible.** ARIA dialog and live region, full keyboard use, Escape to close, focus
@@ -85,7 +91,7 @@ server waits for the first token before it sends `200`, so an upstream failure b
 | **Prompt caching**                                     | The system prompt and content are identical for every visitor of a site, so they are cached (`cache_control: ephemeral`). After the first request they are billed at 10% of the input price and the time to first token drops.          |
 | **Language hint as a mid-conversation system message** | The interface language is sent as a short operator note after the history, not inside the system prompt. The cached prefix stays identical across languages, and the model still answers in the language the visitor actually wrote in. |
 | **Claude Haiku 5.5, thinking disabled, effort `low`**  | Short factual answers over a small, fixed context don't need reasoning. This keeps cost and latency low.                                                                                                                                |
-| **Shadow DOM, vanilla TypeScript**                     | Host pages can't break the widget's styles, and the widget can't leak styles into them. No framework means a ~10 KB gzip bundle; the build fails above 30 KB.                                                                           |
+| **Shadow DOM, vanilla TypeScript**                     | Host pages can't break the widget's styles, and the widget can't leak styles into them. No framework means a ~12 KB gzip bundle; the build fails above 30 KB.                                                                           |
 | **A zod-free protocol module**                         | Request and stream types live in [`protocol.ts`](src/shared/protocol.ts) with no imports, so server-side validation code never reaches the browser bundle.                                                                              |
 | **SSE over `fetch`**                                   | Streaming starts immediately and the protocol is small: `delta`, `done` (with a `truncated` flag) and `error` events.                                                                                                                   |
 | **Content fetched from a URL**                         | The owner updates their portfolio JSON without redeploying. A 10-minute in-memory cache keeps it fast, and the last valid version is served if the URL fails or returns invalid JSON.                                                   |
@@ -110,13 +116,13 @@ only the last 10 messages are kept.
 
 ## Quality
 
-- **212 unit tests** (Vitest) for the prompt builder, content schema, content loader, CORS, rate
+- **226 unit tests** (Vitest) for the prompt builder, content schema, content loader, CORS, rate
   limiters, request validation, chat handler, SSE parser, Markdown renderer (including XSS),
   colour contrast, language detection and the widget UI (happy-dom).
-- **Eval suite:** [`scripts/eval.ts`](scripts/eval.ts) sends 22 questions to a running endpoint
-  and checks the answers with simple rules: grounded facts in three languages, replying in the
+- **Eval suite:** [`scripts/eval.ts`](scripts/eval.ts) sends 24 questions to a running endpoint
+  and checks the answers with simple rules: grounded facts in four languages, replying in the
   visitor's language, unknown answers, off-topic questions and prompt injection. Latest run:
-  **22/22 passed**, median time to first token 514 ms
+  **24/24 passed**, median time to first token 541 ms
   ([sample report](docs/eval-report-sample.md)).
 - **CI** runs typecheck, ESLint, Prettier, the JSON Schema check, the tests and the build on
   every push.
@@ -144,6 +150,7 @@ myportfolio: {
     en: ['What does Jane work on?', 'Which projects is she proud of?'],
     es: ['¿En qué trabaja Jane?', '¿De qué proyectos está más orgullosa?'],
     ko: ['Jane은 어떤 일을 하나요?', '가장 자랑스러운 프로젝트는 무엇인가요?'],
+    ja: ['Janeはどんな仕事をしていますか？', '代表的なプロジェクトを教えてください'],
   },
   primaryColor: '#2563eb',
   contact: { email: 'jane@janedoe.dev' },
@@ -162,14 +169,15 @@ myportfolio: {
 ></script>
 ```
 
-| Attribute      | Values                       | Default  |
-| -------------- | ---------------------------- | -------- |
-| `data-site-id` | the key in `sites.config.ts` | required |
-| `data-lang`    | `auto`, `en`, `es`, `ko`     | `auto`   |
-| `data-theme`   | `auto`, `light`, `dark`      | `auto`   |
+| Attribute      | Values                         | Default  |
+| -------------- | ------------------------------ | -------- |
+| `data-site-id` | the key in `sites.config.ts`   | required |
+| `data-lang`    | `auto`, `en`, `es`, `ko`, `ja` | `auto`   |
+| `data-theme`   | `auto`, `light`, `dark`        | `auto`   |
 
 The page can also control the widget through `window.PortfolioAssistant`: `open()`, `close()`,
-`toggle()` and `setLanguage(lang)`.
+`toggle()`, `ask(question)`, `setLanguage(lang)` and `setTheme(theme)`. Call the last two when the page has its own
+language or theme switch.
 
 If the site uses a Content Security Policy, allow the deployment's origin in `script-src` and
 `connect-src`.
@@ -235,9 +243,9 @@ src/server/          Chat handler, prompt builder, Claude client, CORS, rate lim
 src/shared/          Content schema (zod), request protocol, languages
 src/widget/          Embeddable widget: UI, i18n, SSE parser, safe Markdown, storage
 schema/              Generated JSON Schema for portfolio content
-examples/            Fictional example content (EN, ES, KO)
+examples/            Fictional example content (EN, ES, KO, JA)
 scripts/             eval, ask, prompt, translate, schema generation
-demo/                Demo page with deliberately hostile CSS
+demo/                Demo page: a fictional portfolio built from examples/
 tests/               Vitest unit tests
 ```
 

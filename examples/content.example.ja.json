@@ -1,0 +1,151 @@
+{
+  "$schema": "../schema/portfolio-content.schema.json",
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Alex Rivera",
+    "headline": "TypeScriptとクラウドネイティブなWebアプリに注力するフルスタック開発者",
+    "summary": "データベース設計からピクセル単位の細部まで、高速でアクセシブルなWebアプリケーションをエンドツーエンドで構築しています。あいまいなプロダクトのアイデアを、小さくテストされた段階的な実装へと落とし込むことにやりがいを感じており、ユーザー体験と同じくらい開発者体験を重視しています。本プロフィールは、ポートフォリオアシスタントのデモ用に作成されたフィクションです。",
+    "location": "スペイン・バレンシア（リモート可）",
+    "availability": "2027年3月からのフルタイムのリモートワークを希望しています。"
+  },
+  "experience": [
+    {
+      "role": "フルスタックデベロッパー",
+      "company": "Nimbus Labs (fictional)",
+      "location": "リモート",
+      "start": "2024-02",
+      "end": null,
+      "summary": "6名のチームで、クリニック向けスケジューリングSaaSを開発するプロダクトエンジニア。",
+      "highlights": [
+        "予約フロントエンドのレガシーSPAからNext.jsへの移行を主導し、Largest Contentful Paintを4.1秒から1.6秒に短縮。",
+        "Node.js、PostgreSQL、ジョブキューを用いた通知サービスを設計し、1日あたり約40,000件のリマインダーを送信。",
+        "Playwrightによるエンドツーエンドテストを導入し、重要フローのカバレッジを85%に向上。"
+      ],
+      "stack": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "AWS", "Playwright"]
+    },
+    {
+      "role": "フロントエンドデベロッパー",
+      "company": "Orbital Commerce (fictional)",
+      "location": "スペイン・マドリード",
+      "start": "2021-09",
+      "end": "2024-01",
+      "summary": "中規模のeコマースプラットフォームのチェックアウトチームにおけるフロントエンド開発者。",
+      "highlights": [
+        "WCAG 2.1 AA準拠のアクセシブルなフローとして、チェックアウトを再構築。",
+        "ReactとStorybookで共有コンポーネントライブラリを作成し、4チームで利用。"
+      ],
+      "stack": ["React", "TypeScript", "Storybook", "Jest", "GraphQL"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "コンピュータ工学学士（BSc）",
+      "institution": "Universidad Ficticia de Valencia",
+      "start": "2017",
+      "end": "2021",
+      "summary": "最終プロジェクト：WebSocketとCRDTを用いたリアルタイム共同ホワイトボード。"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Developer – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2025-05"
+    },
+    {
+      "name": "Professional Scrum Master I",
+      "issuer": "Scrum.org",
+      "date": "2023-10"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TrailMate",
+      "description": "オフラインで登山ルートを計画できるプログレッシブWebアプリ。標高プロファイルと共有トリップリスト機能を備える。",
+      "stack": ["SvelteKit", "TypeScript", "IndexedDB", "Leaflet", "Cloudflare Workers"],
+      "year": "2025",
+      "role": "個人のサイドプロジェクト：設計、開発、デプロイのすべてを担当。",
+      "highlights": [
+        "Service WorkerとIndexedDBによる地図タイルのキャッシュにより、完全オフラインで動作。",
+        "ハイキングフォーラムで公開後、月間アクティブユーザーは約1,200人。"
+      ],
+      "links": [
+        {
+          "label": "ライブデモ",
+          "url": "https://trailmate.example.com"
+        },
+        {
+          "label": "ソースコード",
+          "url": "https://github.example.com/alex-rivera/trailmate"
+        }
+      ]
+    },
+    {
+      "name": "Ledgerly",
+      "description": "銀行のCSVファイルを取り込み、シンプルなルールで取引を分類するオープンソースの個人資産管理ダッシュボード。",
+      "stack": ["React", "Vite", "Node.js", "SQLite", "Chart.js"],
+      "year": "2023",
+      "role": "作成者兼メンテナー。",
+      "highlights": ["30種類以上の銀行CSV形式に対する単体テストを備えたルールエンジン。"],
+      "links": [
+        {
+          "label": "ソースコード",
+          "url": "https://github.example.com/alex-rivera/ledgerly"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "プログラミング言語",
+      "items": ["TypeScript", "JavaScript", "SQL", "Python"]
+    },
+    {
+      "category": "フロントエンド",
+      "items": ["React", "Next.js", "SvelteKit", "CSS", "Accessibility"]
+    },
+    {
+      "category": "バックエンド",
+      "items": ["Node.js", "PostgreSQL", "REST", "GraphQL"]
+    },
+    {
+      "category": "クラウド & ツール",
+      "items": ["AWS", "Vercel", "Docker", "GitHub Actions"]
+    },
+    {
+      "category": "テスト",
+      "items": ["Vitest", "Jest", "Playwright"]
+    }
+  ],
+  "languages": [
+    {
+      "language": "スペイン語",
+      "level": "母語"
+    },
+    {
+      "language": "英語",
+      "level": "C1（業務上の高い運用能力）"
+    },
+    {
+      "language": "韓国語",
+      "level": "A2（初級）"
+    }
+  ],
+  "contact": {
+    "email": "alex.rivera@example.com",
+    "website": "https://alexrivera.example.com",
+    "linkedin": "https://www.linkedin.example.com/in/alex-rivera",
+    "github": "https://github.example.com/alex-rivera",
+    "other": []
+  },
+  "faqs": [
+    {
+      "question": "海外への転居は可能ですか？",
+      "answer": "リモートワークを希望していますが、適切なポジションであればEU域内での転居も検討します。"
+    },
+    {
+      "question": "どのようなチームで働くのが好きですか？",
+      "answer": "エンジニアがユーザーと直接対話し、頻繁にリリースする、小規模でプロダクト志向のチームが好きです。"
+    }
+  ]
+}
