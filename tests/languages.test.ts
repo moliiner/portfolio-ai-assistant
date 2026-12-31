@@ -5,6 +5,7 @@ describe('normalizeLanguage', () => {
   it.each([
     ['es-ES', 'es'],
     ['ko_KR', 'ko'],
+    ['ja-JP', 'ja'],
     ['EN', 'en'],
     ['  en-us ', 'en'],
   ])('maps %s to %s', (input, expected) => {

@@ -11,6 +11,7 @@ const site: PublicSiteConfig = {
     en: ['What is Alex working on?', 'How can I contact Alex?'],
     es: ['¿En qué trabaja Alex?'],
     ko: ['Alex는 무엇을 하나요?'],
+    ja: ['Alexはどんな仕事をしていますか？'],
   },
   contact: { email: 'alex.rivera@example.com' },
 };
@@ -68,7 +69,7 @@ describe('ChatWidget', () => {
     const launcher = $<HTMLButtonElement>('.launcher');
     const panel = $('[role="dialog"]');
 
-    expect(launcher.getAttribute('aria-label')).toBe('Open chat: ask about Alex Rivera');
+    expect(launcher.getAttribute('aria-label')).toBe('Ask the AI about Alex Rivera');
     expect(panel.hidden).toBe(true);
 
     launcher.click();
@@ -101,7 +102,7 @@ describe('ChatWidget', () => {
     const { widget, $, root } = await setup();
     widget.open();
 
-    expect($('.message.assistant').textContent).toContain("Ask me about Alex Rivera's experience");
+    expect($('.message.assistant').textContent).toContain("I'm Alex Rivera's AI assistant");
     const suggestions = [...root.querySelectorAll('.suggestion')].map((b) => b.textContent);
     expect(suggestions).toEqual(site.suggestedQuestions.en);
     expect($('#paa-disclaimer').textContent).toBe(
@@ -144,8 +145,9 @@ describe('ChatWidget', () => {
 
     const body = JSON.parse(String(fetchFn.mock.calls.at(-1)?.[1]?.body)) as { lang: string };
     expect(body).toMatchObject({ siteId: 'demo', lang: 'en' });
-    // Suggestions disappear once the conversation has started.
-    expect(root.querySelector('.suggestion')).toBeNull();
+    // The conversation has a next step: the questions not asked yet, and the owner's contact.
+    expect(root.querySelectorAll('.suggestion')).toHaveLength(2);
+    expect($('.contact').getAttribute('href')).toBe('mailto:alex.rivera@example.com');
   });
 
   it('does not send on Enter while an IME composition is active (Korean input)', async () => {
@@ -158,6 +160,72 @@ describe('ChatWidget', () => {
     );
     await flush();
     expect(fetchFn).toHaveBeenCalledTimes(1); // only the /api/site call
+  });
+
+  it('does not send the Enter that confirms Japanese text in Safari (keyCode 229)', async () => {
+    const { widget, $, fetchFn } = await setup();
+    widget.open();
+    const input = $<HTMLTextAreaElement>('textarea');
+    input.value = '経験';
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true }),
+    );
+    await flush();
+    expect(fetchFn).toHaveBeenCalledTimes(1); // only the /api/site call
+  });
+
+  it('does not suggest a question that was already asked', async () => {
+    const { widget, $, root } = await setup(() =>
+      sse({ type: 'delta', text: 'At Nimbus Labs.' }, { type: 'done', truncated: false }),
+    );
+    widget.open();
+    expect(root.querySelector('.contact')).toBeNull();
+    ($('.suggestion') as HTMLButtonElement).click();
+    await flush();
+    expect([...root.querySelectorAll('.suggestion')].map((b) => b.textContent)).toEqual([
+      'How can I contact Alex?',
+    ]);
+  });
+
+  it('offers "new conversation" only when there is one to clear', async () => {
+    const { widget, $ } = await setup(() =>
+      sse({ type: 'delta', text: 'Hi.' }, { type: 'done', truncated: false }),
+    );
+    widget.open();
+    const reset = $('.header .icon-button');
+    expect(reset.hidden).toBe(true);
+    ($('.suggestion') as HTMLButtonElement).click();
+    await flush();
+    expect(reset.hidden).toBe(false);
+    reset.click();
+    expect(reset.hidden).toBe(true);
+  });
+
+  it('drops the launcher label once the visitor has opened the chat', async () => {
+    const { widget, $ } = await setup();
+    expect($('.launcher-label').textContent).toBe('Ask the AI');
+    expect(widget.host.hasAttribute('data-seen')).toBe(false);
+    widget.open();
+    widget.close();
+    expect(widget.host.hasAttribute('data-seen')).toBe(true);
+  });
+
+  it('opens and sends a question asked from the host page', async () => {
+    const { widget, $, root } = await setup(() =>
+      sse({ type: 'delta', text: 'At Nimbus Labs.' }, { type: 'done', truncated: false }),
+    );
+    widget.ask('Where does Alex work?');
+    await flush();
+    expect($('.panel').hidden).toBe(false);
+    expect($('.message.user').textContent).toContain('Where does Alex work?');
+    expect(root.textContent).toContain('At Nimbus Labs.');
+  });
+
+  it('switches the theme at runtime', async () => {
+    const { widget, $ } = await setup();
+    expect($('.root').dataset.theme).toBe('light');
+    widget.setTheme('dark');
+    expect($('.root').dataset.theme).toBe('dark');
   });
 
   it('shows a friendly rate-limit error with a working retry button', async () => {
@@ -245,24 +313,23 @@ describe('ChatWidget', () => {
       const { widget, $, root } = await setup();
       widget.open();
       const panel = $('[role="dialog"]');
-      const resetButton = root.querySelector<HTMLElement>('.header .icon-button');
-      const suggestions = root.querySelectorAll<HTMLElement>('.suggestion');
-      const lastSuggestion = suggestions[suggestions.length - 1];
+      // The keyboard must not cover the suggested questions as soon as the chat opens.
+      expect(root.activeElement).not.toBe($('textarea'));
+      const closeButton = root.querySelector<HTMLElement>('.header .icon-button:not([hidden])');
 
       // Shift+Tab from the first control wraps to the last one, and vice versa.
-      resetButton?.focus();
+      closeButton?.focus();
       panel.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
       );
       const last = root.activeElement;
-      expect(last).not.toBe(resetButton);
+      expect(last).not.toBe(closeButton);
       expect(panel.contains(last)).toBe(true);
 
       (last as HTMLElement).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
       );
-      expect(root.activeElement).toBe(resetButton);
-      expect(lastSuggestion).toBeDefined();
+      expect(root.activeElement).toBe(closeButton);
     } finally {
       vi.unstubAllGlobals();
     }

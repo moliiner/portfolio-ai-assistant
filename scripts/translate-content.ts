@@ -26,7 +26,7 @@ import {
   type TranslationUnits,
 } from './lib/translation.js';
 
-const LANGUAGE_NAMES = { es: 'Spanish (Spain)', ko: 'Korean' } as const;
+const LANGUAGE_NAMES = { es: 'Spanish (Spain)', ko: 'Korean', ja: 'Japanese' } as const;
 type TargetLanguage = keyof typeof LANGUAGE_NAMES;
 
 const { values, positionals } = parseArgs({

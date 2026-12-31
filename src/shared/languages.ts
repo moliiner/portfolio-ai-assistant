@@ -3,7 +3,7 @@
  * The model itself answers in whatever language the visitor writes in;
  * this list only governs the widget UI and the `lang` hint sent to the API.
  */
-export const SUPPORTED_LANGUAGES = ['en', 'es', 'ko'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'es', 'ko', 'ja'] as const;
 
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 

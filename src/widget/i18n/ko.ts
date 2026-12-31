@@ -1,17 +1,18 @@
 import type { UiStrings } from './types.js';
 
 export const ko: UiStrings = {
-  openChat: '채팅 열기: {name}에 대해 질문하기',
-  openChatGeneric: '채팅 열기',
+  openChat: 'AI에게 질문하기: {name}',
+  openChatGeneric: 'AI에게 질문하기',
   closeChat: '채팅 닫기',
   title: '{name}에 대해 질문하기',
   greeting:
-    '안녕하세요! 저는 AI 어시스턴트입니다. {name}의 경력, 프로젝트, 기술에 대해 물어보세요. 이 포트폴리오에 공개된 정보로 답변해 드립니다.',
+    '안녕하세요. {name}의 AI 어시스턴트입니다. 경력, 프로젝트, 기술에 대해 물어보세요. 이 사이트에 공개된 내용으로만 답변해 드립니다.',
   suggestionsLabel: '추천 질문',
   inputLabel: '질문',
   inputPlaceholder: '질문을 입력하세요…',
   send: '보내기',
   newConversation: '새 대화 시작',
+  contact: '{name}에게 연락하기',
   typing: '어시스턴트가 입력 중입니다…',
   disclaimer: 'AI가 생성한 답변입니다. 오류가 있을 수 있습니다.',
   charsLeft: '{count}자 남음',

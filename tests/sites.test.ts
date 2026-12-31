@@ -7,7 +7,7 @@ const valid: SiteConfigInput = {
   ownerName: 'Test',
   content: { url: 'https://example.com/content.json' },
   allowedOrigins: ['https://example.com'],
-  suggestedQuestions: { en: ['Q?'], es: ['¿P?'], ko: ['질문?'] },
+  suggestedQuestions: { en: ['Q?'], es: ['¿P?'], ko: ['질문?'], ja: ['質問?'] },
   primaryColor: '#123abc',
   contact: { email: 'test@example.com' },
 };
@@ -36,7 +36,7 @@ describe('parseSites', () => {
     ['missing language', { suggestedQuestions: { en: ['Q?'], es: ['P?'] } }, 'suggestedQuestions'],
     [
       'too many questions',
-      { suggestedQuestions: { en: ['1', '2', '3', '4'], es: ['1'], ko: ['1'] } },
+      { suggestedQuestions: { en: ['1', '2', '3', '4'], es: ['1'], ko: ['1'], ja: ['1'] } },
       'suggestedQuestions',
     ],
     ['no contact', { contact: {} }, 'contact'],

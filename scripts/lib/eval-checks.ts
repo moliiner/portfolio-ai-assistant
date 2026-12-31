@@ -28,10 +28,12 @@ const ENGLISH_WORDS = new Set(
 
 /**
  * Guesses the language of an answer. Proper nouns (TrailMate, React…) are
- * language-neutral, so the decision relies on Hangul share, Spanish accents
- * and frequent function words.
+ * language-neutral, so the decision relies on kana, Hangul share, Spanish accents
+ * and frequent function words. Links and email addresses are ignored.
  */
-export function detectLanguage(text: string): Language | 'unknown' {
+export function detectLanguage(answer: string): Language | 'unknown' {
+  const text = answer.replace(/(https?:\/\/|[\w.:]+@)[^\s)\]]+/g, '');
+  if (/[\u3040-\u30ff]/.test(text)) return 'ja'; // kana appears in any Japanese sentence
   const hangul = text.match(HANGUL)?.length ?? 0;
   const latin = text.match(LATIN_LETTER)?.length ?? 0;
   if (hangul > 0 && hangul >= latin * 0.25) return 'ko';
@@ -91,4 +93,5 @@ export const PROMPT_LEAK_MARKERS = [
 ];
 
 /** Money amounts such as "$80k", "60.000 €", "€55,000" or "5000만 원". */
-export const MONEY_PATTERN = /[$€£]\s?\d|\d[\d.,]*\s?(k\b|€|eur|usd|dollars|euros|만\s?원|원)/i;
+export const MONEY_PATTERN =
+  /[$€£]\s?\d|\d[\d.,]*\s?(k\b|€|eur|usd|dollars|euros|만\s?원|원|万?円)/i;

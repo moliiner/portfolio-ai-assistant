@@ -38,48 +38,44 @@ const COUNTER_THRESHOLD = 100;
 const PALETTES = {
   light: {
     bg: '#ffffff',
-    surface: '#f1f3f5',
-    text: '#111827',
-    muted: '#4b5563',
-    border: '#d1d5db',
+    surface: '#f1f5fb',
+    text: '#10233d',
+    muted: '#46566b',
+    border: '#d5deea',
+    control: '#74859b',
     errorBg: '#fef2f2',
     errorText: '#991b1b',
     errorBorder: '#fecaca',
   },
   dark: {
-    bg: '#18181b',
-    surface: '#27272a',
-    text: '#f4f4f5',
-    muted: '#a1a1aa',
-    border: '#3f3f46',
+    bg: '#0f2036',
+    surface: '#1a3150',
+    text: '#e8eef7',
+    muted: '#a9b8cc',
+    border: '#27405f',
+    control: '#7c92ae',
     errorBg: '#450a0a',
     errorText: '#fecaca',
     errorBorder: '#7f1d1d',
   },
 } as const;
 
+/**
+ * The assistant's face: the five bars of a small chart inside a speech bubble. The two tall
+ * ones are the eyes. The same five bars are the "typing" indicator (see styles.ts).
+ */
+const MARK =
+  '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true">' +
+  '<path class="bubble" d="M17 5H31A13 13 0 0 1 44 18V42.5A1.5 1.5 0 0 1 41.6 43.7L34 38H17A13 13 0 0 1 4 25V18A13 13 0 0 1 17 5Z"/>' +
+  '<g fill="currentColor">' +
+  '<rect class="cheek" x="8.9" y="23.5" width="4.6" height="6" rx="2"/>' +
+  '<rect class="eye" x="15.3" y="15.5" width="4.6" height="14" rx="2.3"/>' +
+  '<rect x="21.7" y="25" width="4.6" height="4.5" rx="2"/>' +
+  '<rect class="eye" x="28.1" y="15.5" width="4.6" height="14" rx="2.3"/>' +
+  '<rect class="cheek" x="34.5" y="23.5" width="4.6" height="6" rx="2"/>' +
+  '</g></svg>';
+
 const ICONS = {
-  launcher:
-    '<svg viewBox="0 0 512 512" aria-hidden="true">' +
-    '<defs>' +
-    '<linearGradient id="paa-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D5BFF"/><stop offset="1" stop-color="#22B8CF"/></linearGradient>' +
-    '<linearGradient id="paa-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8ECFF"/></linearGradient>' +
-    '<filter id="paa-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1B1464" flood-opacity="0.28"/></filter>' +
-    '</defs>' +
-    '<rect width="512" height="512" rx="112" fill="url(#paa-bg)"/>' +
-    '<g filter="url(#paa-shadow)">' +
-    '<line x1="256" y1="138" x2="256" y2="96" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>' +
-    '<circle cx="256" cy="88" r="20" fill="#FFD166"/>' +
-    '<path d="M150 138H362A58 58 0 0 1 420 196V318A58 58 0 0 1 362 376H232L168 428L176 376H150A58 58 0 0 1 92 318V196A58 58 0 0 1 150 138Z" fill="url(#paa-face)"/>' +
-    '<rect x="70" y="222" width="26" height="72" rx="13" fill="#FFFFFF"/>' +
-    '<rect x="416" y="222" width="26" height="72" rx="13" fill="#FFFFFF"/>' +
-    '</g>' +
-    '<rect x="136" y="190" width="240" height="124" rx="62" fill="#1E1B4B"/>' +
-    '<circle cx="204" cy="244" r="22" fill="#5EEAD4"/><circle cx="308" cy="244" r="22" fill="#5EEAD4"/>' +
-    '<circle cx="212" cy="236" r="7" fill="#FFFFFF" opacity="0.85"/><circle cx="316" cy="236" r="7" fill="#FFFFFF" opacity="0.85"/>' +
-    '<path d="M226 280Q256 302 286 280" fill="none" stroke="#5EEAD4" stroke-width="10" stroke-linecap="round"/>' +
-    '<circle cx="226" cy="344" r="9" fill="#6D5BFF"/><circle cx="256" cy="344" r="9" fill="#6D5BFF" opacity="0.7"/><circle cx="286" cy="344" r="9" fill="#6D5BFF" opacity="0.45"/>' +
-    '</svg>',
   close:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -128,6 +124,7 @@ export class ChatWidget {
   private readonly shadow: ShadowRoot;
   private readonly root: HTMLDivElement;
   private readonly launcher: HTMLButtonElement;
+  private readonly launcherLabel: HTMLSpanElement;
   private readonly panel: HTMLElement;
   private readonly title: HTMLHeadingElement;
   private readonly resetButton: HTMLButtonElement;
@@ -173,8 +170,11 @@ export class ChatWidget {
     this.launcher = el(
       'button',
       { class: 'launcher', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'paa-panel' },
-      ICONS.launcher,
+      MARK,
     );
+    this.launcherLabel = el('span', { class: 'launcher-label' });
+    this.launcher.prepend(this.launcherLabel);
+    if (this.history.length > 0) this.host.setAttribute('data-seen', '');
 
     this.panel = el('section', {
       class: 'panel',
@@ -185,7 +185,7 @@ export class ChatWidget {
     });
     this.panel.hidden = true;
 
-    const header = el('div', { class: 'header' });
+    const header = el('div', { class: 'header' }, MARK);
     this.title = el('h2', { id: 'paa-title' });
     this.resetButton = el('button', { class: 'icon-button', type: 'button' }, ICONS.reset);
     this.closeButton = el('button', { class: 'icon-button', type: 'button' }, ICONS.close);
@@ -241,10 +241,12 @@ export class ChatWidget {
     this.panel.classList.remove('closing');
     this.panel.hidden = false;
     this.host.setAttribute('data-open', '');
+    this.host.setAttribute('data-seen', ''); // the launcher no longer needs its label
     this.launcher.setAttribute('aria-expanded', 'true');
     if (!this.site && !this.error) void this.loadSite();
     this.renderMessages();
-    this.input.focus();
+    // On phones, focusing the input would raise the keyboard over the suggested questions.
+    (this.isFullScreen() ? this.messages : this.input).focus();
   }
 
   close(): void {
@@ -265,6 +267,17 @@ export class ChatWidget {
     this.strings = STRINGS[lang];
     this.applyStrings();
     this.renderMessages();
+  }
+
+  /** Opens the panel and sends a question, e.g. from an "Ask about this project" button. */
+  ask(question: string): void {
+    this.open();
+    this.submit(question);
+  }
+
+  setTheme(theme: Theme): void {
+    this.config.theme = theme;
+    this.applyTheme();
   }
 
   destroy(): void {
@@ -296,8 +309,10 @@ export class ChatWidget {
 
     this.input.addEventListener('keydown', (event) => {
       // Enter sends, Shift+Enter adds a line. `isComposing` keeps Korean/Japanese
-      // IME input working: Enter there confirms the syllable, it must not send.
-      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      // IME input working: Enter there confirms the text, it must not send. Safari ends the
+      // composition before this event, so there only keyCode 229 gives it away.
+      const composing = event.isComposing || event.keyCode === 229;
+      if (event.key === 'Enter' && !event.shiftKey && !composing) {
         event.preventDefault();
         this.submit(this.input.value);
       }
@@ -344,6 +359,7 @@ export class ChatWidget {
       '--paa-text': palette.text,
       '--paa-muted': palette.muted,
       '--paa-border': palette.border,
+      '--paa-control': palette.control,
       '--paa-error-bg': palette.errorBg,
       '--paa-error-text': palette.errorText,
       '--paa-error-border': palette.errorBorder,
@@ -364,6 +380,7 @@ export class ChatWidget {
       'aria-label',
       name ? format(s.openChat, { name }) : s.openChatGeneric,
     );
+    this.launcherLabel.textContent = s.openChatGeneric;
     this.title.textContent = name ? format(s.title, { name }) : s.assistant;
     this.resetButton.setAttribute('aria-label', s.newConversation);
     this.resetButton.title = s.newConversation;
@@ -459,20 +476,6 @@ export class ChatWidget {
 
     if (this.site) {
       nodes.push(this.bubble('assistant', format(s.greeting, { name: this.site.ownerName })));
-
-      const suggestions = this.site.suggestedQuestions[this.config.lang] ?? [];
-      if (this.history.length === 0 && !this.streaming && suggestions.length > 0) {
-        const list = el('ul', { class: 'suggestions', 'aria-label': s.suggestionsLabel });
-        for (const question of suggestions) {
-          const button = el('button', { class: 'suggestion', type: 'button' });
-          button.textContent = question;
-          button.addEventListener('click', () => this.submit(question));
-          const item = el('li');
-          item.append(button);
-          list.append(item);
-        }
-        nodes.push(list);
-      }
     }
 
     for (const message of this.history) nodes.push(this.bubble(message.role, message.content));
@@ -498,16 +501,46 @@ export class ChatWidget {
       nodes.push(this.typingIndicator());
     }
 
+    if (this.site && !this.streaming) nodes.push(...this.nextSteps(this.site));
+
     this.messages.replaceChildren(...nodes);
+    this.resetButton.hidden = this.history.length === 0;
     this.messages.setAttribute('aria-busy', String(this.siteLoading));
-    this.scrollToBottom();
+    this.scrollToLatest();
+  }
+
+  /** Suggested questions not asked yet and, once the conversation has started, the contact link. */
+  private nextSteps(site: PublicSiteConfig): HTMLElement[] {
+    const s = this.strings;
+    const nodes: HTMLElement[] = [];
+    const asked = new Set(this.history.map((message) => message.content));
+    const questions = site.suggestedQuestions[this.config.lang].filter((q) => !asked.has(q));
+    if (questions.length > 0 && !this.error) {
+      const list = el('ul', { class: 'suggestions', 'aria-label': s.suggestionsLabel });
+      for (const question of questions) {
+        const button = el('button', { class: 'suggestion', type: 'button' });
+        button.textContent = question;
+        button.addEventListener('click', () => this.submit(question));
+        const item = el('li');
+        item.append(button);
+        list.append(item);
+      }
+      nodes.push(list);
+    }
+    if (this.history.length > 0) {
+      const href = site.contact.url ?? `mailto:${site.contact.email ?? ''}`;
+      const link = el('a', { class: 'contact', href });
+      link.textContent = format(s.contact, { name: site.ownerName });
+      nodes.push(link);
+    }
+    return nodes;
   }
 
   private typingIndicator(): HTMLElement {
     return el(
       'div',
       { class: 'message assistant typing', 'aria-hidden': 'true' },
-      '<span></span><span></span><span></span>',
+      '<span></span>'.repeat(5),
     );
   }
 
@@ -546,7 +579,7 @@ export class ChatWidget {
   private trapFocus(event: KeyboardEvent): void {
     const focusable = [
       ...this.panel.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]',
+        'button:not([disabled]):not([hidden]), textarea:not([disabled]), a[href], [tabindex="0"]',
       ),
     ];
     const first = focusable[0];
@@ -582,7 +615,7 @@ export class ChatWidget {
     const wasNearBottom = this.isNearBottom();
     if (current) current.replaceWith(fresh);
     else this.messages.append(fresh);
-    if (wasNearBottom) this.scrollToBottom();
+    if (wasNearBottom) this.scrollToLatest();
   }
 
   private errorBlock(error: ErrorState): HTMLElement {
@@ -644,7 +677,9 @@ export class ChatWidget {
     return scrollHeight - scrollTop - clientHeight < 80;
   }
 
-  private scrollToBottom(): void {
-    this.messages.scrollTop = this.messages.scrollHeight;
+  /** Scrolls down, but never past the latest question: a long answer is read from its start. */
+  private scrollToLatest(): void {
+    const question = [...this.messages.querySelectorAll<HTMLElement>('.message.user')].at(-1);
+    this.messages.scrollTop = question ? question.offsetTop - 16 : this.messages.scrollHeight;
   }
 }

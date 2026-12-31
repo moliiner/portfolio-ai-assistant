@@ -34,8 +34,13 @@ export const SITES = {
         'Alex가 만든 프로젝트는 무엇인가요?',
         'Alex에게 어떻게 연락하나요?',
       ],
+      ja: [
+        'Alexは現在どんな仕事をしていますか？',
+        'Alexが作ったプロジェクトを教えてください',
+        'Alexに連絡するにはどうすればよいですか？',
+      ],
     },
-    primaryColor: '#2563eb',
+    primaryColor: '#0f6b4f',
     contact: { email: 'alex.rivera@example.com' },
   },
 
@@ -64,10 +69,15 @@ export const SITES = {
       ko: [
         'Javier는 어떤 경력이 있나요?',
         'Javier가 만든 데이터 프로젝트는 무엇인가요?',
-        'Javier는 지금 바로 일할 수 있나요?',
+        '비자와 근무 가능 시기를 알려 주세요',
+      ],
+      ja: [
+        'Javierの職務経験を教えてください',
+        'どのようなデータ関連のプロジェクトがありますか？',
+        '日本での勤務は可能ですか？',
       ],
     },
-    primaryColor: '#3b82f6',
-    contact: { email: 'jamolnav@gmail.com' },
+    primaryColor: '#1d4ed8', // the site's own --accent
+    contact: { email: 'jamolnav@gmail.com', url: 'https://www.jmoliner-developer.es/Contact' },
   },
 } satisfies Record<string, SiteConfigInput>;

@@ -1,17 +1,18 @@
 import type { UiStrings } from './types.js';
 
 export const es: UiStrings = {
-  openChat: 'Abrir chat: pregunta sobre {name}',
-  openChatGeneric: 'Abrir chat',
+  openChat: 'Pregunta a la IA sobre {name}',
+  openChatGeneric: 'Pregunta a la IA',
   closeChat: 'Cerrar chat',
   title: 'Pregunta sobre {name}',
   greeting:
-    '¡Hola! Soy un asistente de IA. Pregúntame por la experiencia, los proyectos o las habilidades de {name}; respondo con lo que está publicado en este portfolio.',
+    'Hola, soy el asistente de IA de {name}. Pregúntame por su experiencia, proyectos o habilidades. Solo uso lo publicado en esta web.',
   suggestionsLabel: 'Preguntas sugeridas',
   inputLabel: 'Tu pregunta',
   inputPlaceholder: 'Escribe tu pregunta…',
   send: 'Enviar',
   newConversation: 'Empezar una conversación nueva',
+  contact: 'Contactar con {name}',
   typing: 'El asistente está escribiendo…',
   disclaimer: 'Respuestas generadas por IA. Pueden contener errores.',
   charsLeft: 'Quedan {count} caracteres',

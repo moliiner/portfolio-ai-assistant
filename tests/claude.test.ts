@@ -4,6 +4,7 @@ import { estimateCostUsd } from '../src/server/pricing.js';
 
 const input = {
   systemPrompt: 'SYSTEM PROMPT',
+  ownerName: 'Alex Rivera',
   lang: 'es' as const,
   messages: [
     { role: 'user' as const, content: 'Hola' },

@@ -21,7 +21,7 @@ const site: SiteConfig = {
   ownerName: 'Alex Rivera',
   content: { inline: example },
   allowedOrigins: [ORIGIN],
-  suggestedQuestions: { en: ['Q?'], es: ['¿P?'], ko: ['질문?'] },
+  suggestedQuestions: { en: ['Q?'], es: ['¿P?'], ko: ['질문?'], ja: ['質問?'] },
   primaryColor: '#2563eb',
   contact: { email: 'alex.rivera@example.com' },
 };

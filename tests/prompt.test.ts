@@ -130,12 +130,22 @@ describe('buildLanguageHint', () => {
     ['en', 'English'],
     ['es', 'Spanish'],
     ['ko', 'Korean'],
+    ['ja', 'Japanese'],
   ] as const)('names %s as %s', (lang, name) => {
-    expect(buildLanguageHint(lang)).toContain(`interface language is ${name}`);
+    expect(buildLanguageHint(lang, 'Alex Rivera', 'Hi')).toContain(`interface language is ${name}`);
+  });
+
+  it('adds the naming note in the language of the question, not of the interface', () => {
+    const japanese = '「Alex Riveraは」';
+    const korean = '"Alex Rivera은/는"';
+    expect(buildLanguageHint('en', 'Alex Rivera', '職務経験は？')).toContain(japanese);
+    expect(buildLanguageHint('en', 'Alex Rivera', '경력이 궁금해요')).toContain(korean);
+    const spanish = buildLanguageHint('ko', 'Alex Rivera', '¿Dónde trabaja?');
+    expect(spanish).not.toContain('Alex Rivera');
   });
 
   it('tells the model the visitor language takes precedence', () => {
-    expect(buildLanguageHint('ko')).toMatch(
+    expect(buildLanguageHint('ko', 'Alex Rivera', 'Hi')).toMatch(
       /only if the language of their latest message is unclear/,
     );
   });

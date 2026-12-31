@@ -40,12 +40,14 @@ describe('i18n', () => {
     const english = keys(STRINGS.en).sort();
     expect(keys(STRINGS.es).sort()).toEqual(english);
     expect(keys(STRINGS.ko).sort()).toEqual(english);
+    expect(keys(STRINGS.ja).sort()).toEqual(english);
   });
 
   it('includes the required AI disclaimer in every language', () => {
     expect(STRINGS.es.disclaimer).toMatch(/^Respuestas generadas por IA/);
     expect(STRINGS.en.disclaimer).toMatch(/AI-generated/);
     expect(STRINGS.ko.disclaimer).toMatch(/AI/);
+    expect(STRINGS.ja.disclaimer).toMatch(/AI/);
   });
 
   it('format fills placeholders and leaves unknown ones', () => {

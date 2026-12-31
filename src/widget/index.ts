@@ -6,11 +6,11 @@
  *
  * Attributes:
  *   data-site-id  (required) key in the server's sites.config.ts
- *   data-lang     "auto" (default) | "en" | "es" | "ko"
+ *   data-lang     "auto" (default) | "en" | "es" | "ko" | "ja"
  *   data-theme    "auto" (default) | "light" | "dark"
  *   data-api      optional API origin; defaults to the origin chatbot.js is served from
  *
- * Exposes `window.PortfolioAssistant` with open/close/toggle/setLanguage.
+ * Exposes `window.PortfolioAssistant` with open/close/toggle/ask/setLanguage/setTheme.
  */
 import { isSupportedLanguage, type Language } from '../shared/languages.js';
 import { resolveLanguage } from './lang.js';
@@ -21,7 +21,9 @@ export interface PortfolioAssistantApi {
   open(): void;
   close(): void;
   toggle(): void;
+  ask(question: string): void;
   setLanguage(lang: Language): void;
+  setTheme(theme: Theme): void;
 }
 
 declare global {
@@ -67,9 +69,11 @@ function init(): void {
     open: () => widget.open(),
     close: () => widget.close(),
     toggle: () => widget.toggle(),
+    ask: (question) => widget.ask(String(question)),
     setLanguage: (next) => {
       if (isSupportedLanguage(next)) widget.setLanguage(next);
     },
+    setTheme: (next) => widget.setTheme(parseTheme(next)),
   };
 }
 

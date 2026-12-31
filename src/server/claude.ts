@@ -10,6 +10,7 @@ export interface ReplyInput {
   systemPrompt: string;
   messages: ChatMessage[];
   lang: Language;
+  ownerName: string;
 }
 
 export interface ReplyResult {
@@ -47,7 +48,14 @@ export function buildMessageParams(
       ...input.messages.map((m) => ({ role: m.role, content: m.content })),
       // Mid-conversation system message: the operator channel, which visitors
       // cannot spoof, placed after the cached prefix so it never invalidates it.
-      { role: 'system', content: buildLanguageHint(input.lang) },
+      {
+        role: 'system',
+        content: buildLanguageHint(
+          input.lang,
+          input.ownerName,
+          input.messages.at(-1)?.content ?? '',
+        ),
+      },
     ],
     // Short conversational answers grounded in a small context do not need
     // extended reasoning; turning it off keeps time-to-first-token low and

@@ -4,7 +4,7 @@
  */
 export interface UiStrings {
   openChat: string;
-  /** Launcher label before the owner's name is known. */
+  /** Visible launcher label. `openChat` must start with it, so voice control finds the button. */
   openChatGeneric: string;
   closeChat: string;
   title: string;
@@ -14,6 +14,7 @@ export interface UiStrings {
   inputPlaceholder: string;
   send: string;
   newConversation: string;
+  contact: string;
   typing: string;
   disclaimer: string;
   charsLeft: string;

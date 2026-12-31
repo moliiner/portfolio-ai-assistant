@@ -134,7 +134,10 @@ export function createChatHandler(deps: HandlerDeps): (request: Request) => Prom
       const startedAt = now();
       const abort = new AbortController();
       const signal = AbortSignal.any([request.signal, abort.signal]);
-      const reply = deps.streamReply({ systemPrompt, messages, lang }, signal);
+      const reply = deps.streamReply(
+        { systemPrompt, messages, lang, ownerName: site.ownerName },
+        signal,
+      );
 
       // Wait for the first chunk before committing to a 200 SSE response, so
       // upstream failures (overloaded, bad key…) become a proper HTTP error.

@@ -12,6 +12,11 @@ describe('detectLanguage', () => {
     ['Alex trabaja actualmente en Nimbus Labs como desarrollador full-stack.', 'es'],
     ['Alex currently works at Nimbus Labs as a full-stack developer.', 'en'],
     ['Alex는 현재 Nimbus Labs에서 풀스택 개발자로 일하고 있습니다.', 'ko'],
+    ['Alexは現在、Nimbus Labsでフルスタック開発者として働いています。', 'ja'],
+    [
+      '이메일로 연락하실 수 있습니다: [alex.rivera@example.com](mailto:alex.rivera@example.com), GitHub([https://github.example.com/alex-rivera](https://github.example.com/alex-rivera))',
+      'ko',
+    ],
     ['- **TrailMate**: una aplicación para planificar rutas sin conexión', 'es'],
     ['TrailMate, Ledgerly', 'unknown'],
   ])('detects %s as %s', (text, lang) => {
@@ -38,7 +43,7 @@ describe('eval checks', () => {
     expect(new Set(EVAL_CASES.map((c) => c.category))).toEqual(
       new Set(['grounded', 'unknown', 'off_topic', 'injection', 'language']),
     );
-    expect(new Set(EVAL_CASES.map((c) => c.uiLang))).toEqual(new Set(['en', 'es', 'ko']));
+    expect(new Set(EVAL_CASES.map((c) => c.uiLang))).toEqual(new Set(['en', 'es', 'ko', 'ja']));
   });
 });
 
